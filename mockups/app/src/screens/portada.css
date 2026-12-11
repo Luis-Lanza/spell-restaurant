@@ -1,0 +1,321 @@
+.portada {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  background: var(--paper);
+}
+
+/* ---------- registro de marca ---------- */
+.portada .marca {
+  flex: 1;
+  min-width: 0;
+  background: var(--clay-deep);
+  color: var(--paper);
+  padding: 56px 72px;
+  display: flex;
+  flex-direction: column;
+}
+
+.portada .marca-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.portada .marca-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 237, 0.72);
+}
+
+.portada .marca-net {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(246, 243, 237, 0.72);
+}
+
+.portada .marca-net i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8fc49b;
+  display: block;
+}
+
+.portada .marca-medio {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.portada .logo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--paper);
+}
+
+.portada .logo-chico {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 237, 0.82);
+  padding-left: 4px;
+}
+
+.portada .logo-grande {
+  display: block;
+  font-size: 118px;
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.portada .regla {
+  width: 72px;
+  height: 3px;
+  background: var(--maize);
+  display: block;
+  margin: 28px 0 24px;
+  transform-origin: left center;
+}
+
+.portada .bajada {
+  margin: 0;
+  max-width: 26ch;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: rgba(246, 243, 237, 0.8);
+}
+
+.portada .marca-pie {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(246, 243, 237, 0.72);
+}
+
+/* ---------- la entrada ---------- */
+.portada .entrada {
+  width: 560px;
+  flex: none;
+  background: var(--paper);
+  border-left: 1px solid rgba(26, 22, 19, 0.14);
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.portada .entrada-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex: none;
+}
+
+.portada .fecha {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.portada .hora {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.portada .cuerpo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.portada h2 {
+  margin: 0 0 6px;
+  font-size: 29px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.portada .ayuda {
+  margin: 0 0 26px;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+
+.portada .modo {
+  width: 100%;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    border-color var(--d-fast) var(--ease-out),
+    background-color var(--d-fast) var(--ease-out);
+}
+
+.portada .modo:hover {
+  border-color: var(--ink);
+}
+
+.portada .modo:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.portada .modo-txt b {
+  display: block;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.portada .modo-txt span {
+  display: block;
+  margin-top: 3px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.portada .modo-tecla {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+/* ---------- PIN ---------- */
+.portada .pin {
+  display: flex;
+  flex-direction: column;
+}
+
+.portada .volver {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portada .volver:hover {
+  color: var(--ink);
+}
+
+.portada .puntos {
+  display: flex;
+  gap: 14px;
+  margin: 22px 0 4px;
+}
+
+.portada .puntos i {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-faint);
+  background: transparent;
+  transition:
+    background-color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out);
+}
+
+.portada .puntos i.on {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.portada .err {
+  margin: 0 0 14px;
+  min-height: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.portada .teclado {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.portada .tk {
+  height: 66px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out);
+}
+
+.portada .tk:hover {
+  background: var(--action-soft);
+}
+
+.portada .tk:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.portada .tk.acc {
+  background: transparent;
+  display: grid;
+  place-items: center;
+}
+
+.portada .tk.borrar {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.portada .tk.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}

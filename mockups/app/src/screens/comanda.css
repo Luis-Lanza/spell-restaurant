@@ -1,0 +1,634 @@
+/*
+ * Toma de comanda · mockup 01.
+ *
+ * Tres pasos dentro del mismo teléfono: elegir, notas, enviado. Las medidas
+ * salen del mockup; lo único que crece es el área tocable, que en la comanda
+ * nunca baja de 56 px (los círculos se ven de 48 y su área es de 56).
+ */
+.comanda {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* ---------- barra de estado del teléfono ---------- */
+.comanda .status {
+  flex: none;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+.comanda .status i {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.comanda .status i b {
+  display: block;
+  width: 3px;
+  height: 8px;
+  background: var(--ink-soft);
+  border-radius: 1px;
+}
+
+/* ---------- encabezado ---------- */
+.comanda .shead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  min-height: 64px;
+}
+.comanda .x {
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: var(--edge);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.comanda .x:hover {
+  background: var(--action-soft);
+}
+/* el área tocable de todo círculo de la comanda llega a 56 px */
+.comanda .toca::after,
+.comanda .stepper .k::after,
+.comanda .go::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+}
+.comanda .shead .t {
+  flex: 1;
+  min-width: 0;
+}
+.comanda .shead .t b {
+  display: block;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.comanda .shead .t span {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- pestañas: subrayado, nunca píldora ---------- */
+.comanda .tabs {
+  flex: none;
+  display: flex;
+  padding: 0 8px;
+  border-bottom: var(--edge);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.comanda .tabs::-webkit-scrollbar {
+  display: none;
+}
+.comanda .tab {
+  position: relative;
+  flex: none;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--d-fast) var(--ease-out);
+}
+.comanda .tab[aria-selected="true"] {
+  color: var(--ink);
+}
+.comanda .tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--ink);
+}
+
+/* ---------- lista de platos ---------- */
+.comanda .list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: var(--surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  margin-top: 8px;
+  padding: 4px 0 0;
+}
+.comanda .list::-webkit-scrollbar {
+  display: none;
+}
+
+.comanda .fila {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 68px;
+  padding: 0 16px;
+  border: 0;
+  border-bottom: var(--edge);
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  color: var(--ink);
+}
+button.fila {
+  cursor: pointer;
+}
+button.fila:hover {
+  background: var(--paper);
+}
+.comanda .fila .info {
+  flex: 1;
+  min-width: 0;
+}
+.comanda .nm {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.comanda .sub {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+.comanda .pr {
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.comanda .ya {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.comanda .stamp .n {
+  font-size: 13px;
+  letter-spacing: 0;
+  margin-left: 4px;
+  vertical-align: -1px;
+}
+
+.comanda .go {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+button.fila:hover .go {
+  background: var(--surface);
+}
+
+.comanda .fila.dis {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.comanda .fila.dis .nm {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+/* ---------- stepper ---------- */
+.comanda .stepper {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.comanda .stepper .k {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.comanda .stepper .k:hover:not(:disabled) {
+  background: var(--action-soft);
+}
+.comanda .stepper .k:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.comanda .stepper .q {
+  min-width: 28px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- pie de la comanda ---------- */
+.comanda .cartbar,
+.comanda .foot {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px 22px;
+  background: var(--surface);
+  border-top: var(--edge);
+}
+.comanda .sum {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.comanda .sum span {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.comanda .sum b {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.comanda .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--ink-inverse);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.comanda .btn:hover:not(:disabled) {
+  background: #2b241e;
+}
+.comanda .btn:disabled {
+  background: var(--line-strong);
+  color: var(--paper);
+  cursor: not-allowed;
+}
+.comanda .btn.soft {
+  background: var(--action-soft);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.comanda .btn.soft:hover:not(:disabled) {
+  background: #e4ded3;
+}
+
+/* ---------- pantalla de notas ---------- */
+.comanda .cart {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  background: var(--surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  margin-top: 8px;
+}
+.comanda .cart::-webkit-scrollbar {
+  display: none;
+}
+
+.comanda .cline {
+  padding: 12px 16px;
+  border-bottom: var(--edge);
+  transition: background-color var(--d-base) var(--ease-out);
+}
+.comanda .cline.open {
+  background: var(--action-soft);
+}
+.comanda .cline .top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.comanda .cline .info {
+  flex: 1;
+  min-width: 0;
+}
+.comanda .cline.open .stepper .k {
+  background: var(--surface);
+  border-color: var(--line-strong);
+}
+
+/* la fila que dice que esto se abre y se cierra */
+.comanda .noterow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--d-base) var(--ease-out);
+}
+.comanda .noterow:hover {
+  color: var(--ink);
+}
+.comanda .noterow .cnt {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.comanda .noterow .chev {
+  margin-left: auto;
+  font-size: 16px;
+  line-height: 1;
+  transition: transform var(--d-base) var(--ease-out);
+}
+.comanda .cline.open .noterow .chev {
+  transform: rotate(180deg);
+  color: var(--ink);
+}
+
+/* el bloque que se despliega dentro de la tarjeta */
+.comanda .notes {
+  overflow: hidden;
+}
+.comanda .notes .lbl {
+  padding: 4px 0 2px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.comanda .opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  border-bottom: var(--edge);
+  background: none;
+  font-family: inherit;
+  font-size: 17px;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color var(--d-fast) var(--ease-out);
+}
+.comanda .opt:last-of-type {
+  border-bottom: 0;
+}
+.comanda .opt .box {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--line-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-inverse);
+}
+.comanda .opt.on {
+  font-weight: 600;
+}
+.comanda .opt.on .box {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.comanda .preview {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.comanda .preview em {
+  display: block;
+  margin-bottom: 1px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+/* la flecha va en el texto de la vista previa, como la lee la cocina */
+.comanda .preview .anot {
+  display: block;
+}
+
+.comanda .btn-done {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--ink-inverse);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.comanda .btn-done:hover {
+  background: #2b241e;
+}
+
+/* ---------- pantalla enviado ---------- */
+.comanda .done {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 32px 20px 22px;
+  background: var(--surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.comanda .done::-webkit-scrollbar {
+  display: none;
+}
+.comanda .badge-ok {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 30px;
+  font-weight: 700;
+}
+.comanda .done h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.comanda .done p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.comanda .ticket {
+  margin-top: 4px;
+  padding: 14px;
+  border: var(--edge);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow:
+    0 1px 0 rgba(26, 22, 19, 0.04),
+    0 18px 40px -24px rgba(26, 22, 19, 0.28);
+}
+.comanda .ticket .lbl {
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.comanda .ticket .th {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.comanda .ticket .th b {
+  font-size: 17px;
+  font-weight: 600;
+}
+.comanda .ticket .th span {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.comanda .ticket ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.comanda .ticket li {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.comanda .ticket li.noted {
+  padding-left: 9px;
+  border-left: 2px solid var(--ink-faint);
+}
+.comanda .ticket .anot {
+  display: block;
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.comanda .ticket .anot::before {
+  content: "↳";
+  position: absolute;
+  left: 0;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
+
+.comanda .salidas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+/* ---------- vacío ---------- */
+.comanda .vacio {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.comanda .vacio b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.comanda .vacio span {
+  font-size: 15px;
+}

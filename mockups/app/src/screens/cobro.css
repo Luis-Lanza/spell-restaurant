@@ -1,0 +1,469 @@
+.cobro {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.cobro .top {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+.cobro .top .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cobro .top .brand span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cobro .top .right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.cobro .top .ir-cierre {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cobro .top .ir-cierre:hover {
+  background: var(--action-soft);
+}
+
+.cobro .cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 320px 1fr 470px;
+  gap: 16px;
+  padding: 0 24px 20px;
+}
+
+.cobro .panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.cobro .panel.sin-borde {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  min-height: 0;
+}
+
+.cobro .cab {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 16px 18px 12px;
+  border-bottom: var(--edge);
+}
+.cobro .cab b {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cobro .cab span {
+  margin-left: auto;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.cobro .lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.cobro .cuenta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out);
+}
+.cobro .cuenta:hover {
+  border-color: var(--line-strong);
+}
+.cobro .cuenta[aria-current="true"] {
+  border: 2px solid var(--ink);
+  padding: 9px 11px;
+}
+.cobro .cuenta .izq {
+  flex: 1;
+  min-width: 0;
+}
+.cobro .cuenta .ref {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cobro .cuenta .meta {
+  display: block;
+  margin-top: 1px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cobro .cuenta .monto {
+  flex: none;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.cobro .detalle {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 14px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.cobro .detalle .ln {
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.cobro .detalle .ln .q {
+  flex: none;
+  width: 26px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cobro .detalle .ln .n {
+  flex: 1;
+  font-weight: 600;
+}
+.cobro .detalle .ln .p {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cobro .detalle .nota {
+  display: block;
+  margin-left: 36px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cobro .detalle .nota .flecha {
+  color: var(--ink-faint);
+  margin-right: 6px;
+}
+
+.cobro .total {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-top: var(--edge);
+}
+.cobro .total span {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cobro .total b {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- el cobro ---------- */
+.cobro .medios {
+  display: flex;
+  gap: 8px;
+  padding: 16px 18px 4px;
+}
+.cobro .medio {
+  flex: 1;
+  height: 48px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--ease-out),
+    color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out);
+}
+.cobro .medio[aria-selected="true"] {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--ink-inverse);
+}
+
+.cobro .cuerpo-cobro {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.cobro .campo label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cobro .campo input[type="text"] {
+  width: 100%;
+  height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cobro .campo input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.cobro .atajos {
+  display: flex;
+  gap: 8px;
+}
+.cobro .atajo {
+  flex: 1;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cobro .atajo:hover {
+  background: var(--action-soft);
+}
+
+.cobro .cuenta-cobro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-sunken);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cobro .cuenta-cobro.suma {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.cobro .cuenta-cobro.falta {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.cobro .cuenta-cobro b {
+  font-size: 19px;
+  font-weight: 700;
+}
+.cobro .cuenta-cobro.vuelto b {
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.cobro .cheque {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cobro .cheque .caja {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink-faint);
+  border-radius: 4px;
+  transition:
+    background-color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out);
+}
+.cobro .cheque[aria-pressed="true"] .caja {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--ink-inverse);
+}
+.cobro .cheque .txt {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.cobro .pie {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 20px;
+  border-top: var(--edge);
+}
+.cobro .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--ink-inverse);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.cobro .btn:hover:not(:disabled) {
+  background: #2b241e;
+}
+.cobro .btn:disabled {
+  background: var(--line-strong);
+  color: var(--paper);
+  cursor: not-allowed;
+}
+.cobro .link {
+  padding: 6px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cobro .link:hover {
+  color: var(--ink);
+}
+
+.cobro .vacio {
+  margin: auto;
+  padding: 40px 22px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.cobro .vacio b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.cobro .vacio span {
+  font-size: 15px;
+}
+
+.cobro .aviso {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.cobro .toast {
+  position: fixed;
+  left: 50%;
+  bottom: 30px;
+  transform: translate(-50%, 14px);
+  padding: 13px 22px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+  z-index: 40;
+}
+.cobro .toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

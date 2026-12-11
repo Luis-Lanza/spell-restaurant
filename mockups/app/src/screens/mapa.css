@@ -1,0 +1,496 @@
+.mapa {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+/* ---------- barra de estado del teléfono ---------- */
+.mapa .status {
+  flex: none;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 22px;
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* «simular sin conexión» no está en el mockup: se dibuja como la señal del
+   mockup (cuatro barras planas) y la barra entera hace de área tocable. */
+.mapa .sig {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  padding: 0 8px;
+  margin-right: -8px;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.mapa .sig i {
+  width: 3px;
+  height: 8px;
+  display: block;
+  background: currentColor;
+  border-radius: 1px;
+}
+.mapa .sig[aria-pressed="true"] {
+  color: var(--danger);
+}
+
+.mapa .band {
+  flex: none;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+.mapa .band.on {
+  display: flex;
+}
+
+/* ---------- segmentado de pantallas ---------- */
+.mapa .head {
+  flex: none;
+  padding: 8px 16px 0;
+}
+
+.mapa .seg {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--surface-sunken);
+  border: var(--edge);
+  border-radius: var(--r-pill);
+}
+
+.mapa .opt {
+  flex: 1;
+  min-height: 56px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    color var(--d-fast) var(--ease-out),
+    background-color var(--d-base) var(--ease-out),
+    box-shadow var(--d-base) var(--ease-out);
+}
+.mapa .opt:hover {
+  color: var(--ink);
+}
+.mapa .opt[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow:
+    0 1px 0 rgba(26, 22, 19, 0.05),
+    0 2px 6px -3px rgba(26, 22, 19, 0.28);
+}
+
+.mapa .sum {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.mapa .sum b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.mapa .sum .dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex: none;
+}
+
+/* ---------- paginador con arrastre ---------- */
+.mapa .pager {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+  position: relative;
+}
+.mapa .track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--d-base) var(--ease-out);
+}
+.mapa .track.arrastrando {
+  transition: none;
+}
+.mapa .pane {
+  flex: 0 0 100%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 12px 16px 20px;
+}
+.mapa .pane::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- mesas ---------- */
+.mapa .g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: minmax(116px, 1fr);
+  gap: 10px;
+  min-height: 100%;
+}
+
+.mapa .mesa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 116px;
+  padding: 11px 12px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition:
+    background-color var(--d-fast) var(--ease-out),
+    border-color var(--d-fast) var(--ease-out);
+}
+.mapa .mesa:hover {
+  border-color: var(--line-strong);
+}
+.mapa .mesa .top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 16px;
+}
+.mapa .mesa .lb {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  line-height: 1;
+}
+.mapa .mesa .big {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  margin-top: auto;
+}
+.mapa .mesa .foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.mapa .mesa .amt {
+  font-size: 19px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.mapa .mesa .meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+.mapa .mesa .free-l {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.2;
+}
+.mapa .mesa.busy {
+  border: 2px solid var(--ink);
+  padding: 10px 11px;
+}
+.mapa .mesa.due {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ink-inverse);
+}
+.mapa .mesa.due .lb {
+  color: rgba(255, 253, 248, 0.68);
+}
+.mapa .mesa.due .meta {
+  color: rgba(255, 253, 248, 0.78);
+}
+.mapa .mesa.due .stamp {
+  color: var(--ink-inverse);
+}
+
+/* ---------- para llevar ---------- */
+.mapa .llev {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition:
+    border-color var(--d-fast) var(--ease-out),
+    background-color var(--d-fast) var(--ease-out);
+}
+.mapa .llev:hover {
+  border-color: var(--line-strong);
+}
+.mapa .llev + .llev {
+  margin-top: 8px;
+}
+.mapa .llev .n {
+  flex: none;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.mapa .llev .info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mapa .llev .info .meta {
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.mapa .llev .amt {
+  flex: none;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mapa .llev.due {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ink-inverse);
+}
+.mapa .llev.due .meta {
+  color: rgba(255, 253, 248, 0.78);
+}
+.mapa .llev.due .stamp {
+  color: var(--ink-inverse);
+}
+
+.mapa .empty {
+  padding: 56px 12px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.mapa .empty b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.mapa .empty span {
+  font-size: 15px;
+}
+
+/* ---------- barra de acción ---------- */
+.mapa .bar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 22px;
+  background: var(--surface);
+  border-top: var(--edge);
+}
+.mapa .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--ink-inverse);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.mapa .btn:hover {
+  background: #2b241e;
+}
+.mapa .btn.soft {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--ink-faint);
+}
+.mapa .btn.soft:hover {
+  background: var(--action-soft);
+}
+
+/* ---------- hoja del pase ---------- */
+.mapa .sheet-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+.mapa .sheet-wrap[hidden] {
+  display: none;
+}
+.mapa .scrim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(26, 22, 19, 0.3);
+  opacity: 0;
+  transition: opacity var(--d-fast) var(--ease-out);
+  cursor: pointer;
+}
+.mapa .sheet-wrap.on .scrim {
+  opacity: 1;
+}
+.mapa .sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 16px 22px;
+  background: var(--surface);
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+  transform: translateY(102%);
+  transition: transform var(--d-base) var(--ease-out);
+}
+.mapa .sheet-wrap.on .sheet {
+  transform: none;
+}
+.mapa .grab {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+.mapa .sh-hd {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.mapa .sh-hd .lb {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ok);
+}
+.mapa .sh-hd b {
+  margin-left: auto;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.mapa .sh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-top: 12px;
+  border-top: var(--edge);
+}
+.mapa .sh-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mapa .sh-ln {
+  display: flex;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.mapa .sh-ln .q {
+  width: 26px;
+  flex: none;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.mapa .sh-item .nota {
+  margin-left: 34px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.mapa .sh-ft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.mapa .toast {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 14px);
+  max-width: 90%;
+  padding: 12px 18px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--ink-inverse);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+  z-index: 30;
+}
+.mapa .toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

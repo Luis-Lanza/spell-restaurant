@@ -1,0 +1,509 @@
+.cierre {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.cierre .top {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+}
+.cierre .top .brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cierre .top .brand span {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cierre .top .volver {
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cierre .top .volver:hover {
+  background: var(--action-soft);
+}
+
+.cierre .caja-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 560px;
+}
+
+/* ---------- la resta ---------- */
+.cierre .resta {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 4px 40px 22px 24px;
+}
+.cierre .scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.cierre .fila {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+.cierre .fila .op {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .fila .lb {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cierre .fila .lb small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .fila .v {
+  font-size: 19px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.cierre .fila.vendido .lb {
+  align-self: center;
+}
+.cierre .fila.vendido .v {
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+.cierre .desglose {
+  padding: 0 0 10px 36px;
+  font-size: 13px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .regla {
+  height: 1px;
+  background: var(--line-strong);
+  margin: 12px 0;
+}
+.cierre .fila.esperado .v {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cierre .fila.contado {
+  border-top: 1px solid var(--ink);
+  margin-top: 10px;
+  padding-top: 14px;
+}
+.cierre .fila.contado input {
+  width: 180px;
+  height: 56px;
+  padding: 0 14px;
+  text-align: right;
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .fila.contado input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.cierre .fila.diferencia .v {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.cierre .fila.diferencia .v.bien {
+  color: var(--ok);
+}
+.cierre .fila.diferencia .v.aviso {
+  color: var(--warn);
+}
+.cierre .fila.diferencia .v.mal {
+  color: var(--danger);
+}
+.cierre .fila.diferencia .v.vacio {
+  color: var(--ink-faint);
+}
+
+.cierre .veredicto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0 4px;
+}
+.cierre .veredicto .dicho {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.cierre .nota {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 0 4px;
+}
+.cierre .nota.on {
+  display: flex;
+}
+.cierre .nota label {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--danger);
+}
+.cierre .nota textarea {
+  min-height: 76px;
+  padding: 12px;
+  border: 1px solid var(--danger);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  resize: vertical;
+}
+.cierre .nota textarea:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.cierre .pie-caja {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+}
+.cierre .abiertas {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.cierre .abiertas b {
+  color: var(--ink);
+}
+.cierre .pie-caja .fila-botones {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cierre .btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  border: 1px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--action);
+  color: var(--ink-inverse);
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--d-fast) var(--ease-out);
+}
+.cierre .btn:hover:not(:disabled) {
+  background: #2b241e;
+}
+.cierre .btn:disabled {
+  background: var(--line-strong);
+  color: var(--paper);
+  cursor: not-allowed;
+}
+.cierre .chico {
+  flex: none;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-pill);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+}
+.cierre .chico:hover {
+  background: var(--action-soft);
+}
+
+/* ---------- el resto del día ---------- */
+.cierre .resto {
+  border-left: var(--edge);
+  padding: 4px 24px 22px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.cierre .bloque {
+  padding: 14px 0;
+  border-bottom: var(--edge);
+}
+.cierre .bloque:last-child {
+  border-bottom: 0;
+}
+.cierre .bloque h2 {
+  display: flex;
+  align-items: baseline;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.cierre .bloque h2 b {
+  margin-left: auto;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .fila2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 15px;
+}
+.cierre .fila2 .m {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.cierre .tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cierre .tabla th {
+  padding: 4px 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.cierre .tabla th:first-child,
+.cierre .tabla td:first-child {
+  text-align: left;
+}
+.cierre .tabla td {
+  padding: 5px 0;
+  text-align: right;
+  border-top: 1px solid var(--line);
+}
+.cierre .tabla td:first-child {
+  font-weight: 600;
+}
+.cierre .ins {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 15px;
+}
+.cierre .ins .n {
+  font-weight: 600;
+}
+.cierre .ins .q {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- paso: contar insumos ---------- */
+.cierre .paso {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 4px 24px 22px;
+}
+.cierre .paso-cab {
+  flex: none;
+  padding: 4px 0 16px;
+  border-bottom: var(--edge);
+}
+.cierre .paso-cab h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.cierre .paso-cab p {
+  margin: 6px 0 0;
+  max-width: 64ch;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.cierre .paso-lista {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.cierre .fila-ins {
+  display: grid;
+  grid-template-columns: 1fr 150px 176px 190px 130px;
+  gap: 18px;
+  align-items: center;
+  padding: 12px 8px 12px 0;
+  border-bottom: var(--edge);
+}
+.cierre .fila-ins .nom {
+  font-size: 19px;
+  font-weight: 700;
+}
+.cierre .fila-ins .habia {
+  text-align: right;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.cierre .fila-ins .uso {
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .fila-ins .sello {
+  justify-self: start;
+}
+.cierre .cid {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cierre .cid input {
+  width: 104px;
+  height: 52px;
+  padding: 0 12px;
+  text-align: right;
+  border: 1px solid var(--ink-faint);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cierre .cid input:focus {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.cierre .cid .u {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cierre .paso-pie {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 16px;
+  border-top: var(--edge);
+}
+.cierre .paso-pie .resumen {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.cierre .paso-pie .btn {
+  flex: none;
+  padding: 0 34px;
+}
+.cierre .link {
+  padding: 6px;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cierre .link:hover {
+  color: var(--ink);
+}
+
+.cierre .cerrado {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  text-align: center;
+}
+.cierre .cerrado h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.cierre .cerrado p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 16px;
+  color: var(--ink-soft);
+}
+.cierre .cerrado .acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}

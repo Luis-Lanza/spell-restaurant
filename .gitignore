@@ -1,0 +1,12 @@
+# Dependencias y salidas de build
+node_modules/
+dist/
+
+# Herramientas
+.atl/
+
+# Sistema y editor
+.DS_Store
+.idea/
+.vscode/
+*.log

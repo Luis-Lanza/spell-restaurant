@@ -4,6 +4,14 @@ Prototipo clickeable del sistema de operación de un restaurante semi-informal d
 
 **No es un producto en producción**: no tiene backend, el día entero vive en el `localStorage` del navegador, y todos los nombres, cuentas y montos son ficticios.
 
+## Demo en línea
+
+**<https://luis-lanza.github.io/spell-restaurant/>**
+
+No hace falta instalar nada: ahí corre el día completo de las siete pantallas, con el mismo día simulado que se comparte entre todas. La caja se abre con cualquier PIN de 4 dígitos.
+
+El sitio se publica desde `main` con GitHub Actions (`.github/workflows/pages.yml`) en cada push.
+
 ## Qué se puede hacer en la demo
 
 El día completo de un restaurante en siete pantallas:

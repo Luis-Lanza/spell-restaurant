@@ -1,0 +1,79 @@
+# Publica la demo de `mockups/app` en GitHub Pages:
+# https://luis-lanza.github.io/spell-restaurant/
+#
+# Las dos trampas de Pages con una SPA que vive bajo un subpath:
+#
+#   1. La base va en el flag, no en `vite.config.ts`: sin `--base` el bundle
+#      pediría `/assets/...` contra la raíz del dominio y todo daría 404. Se pasa
+#      por flag para no romper el `npm run present` local, que sirve en `/`.
+#
+#   2. Pages no hace fallback de SPA (no reescribe rutas desconocidas a
+#      `index.html`). La demo usa `BrowserRouter`, así que recargar `/mesas`,
+#      `/caja` o `/preparacion` pediría ese path al servidor y Pages respondería
+#      su 404. Copiar `dist/index.html` a `dist/404.html` hace que la 404 sea la
+#      propia app y el router resuelva la ruta en el cliente.
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mockups/app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: mockups/app/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tests
+        run: npx vitest run
+
+      - name: Tipos
+        run: npx tsc -b
+
+      - name: Build con base de Pages
+        run: npx vite build --base=/spell-restaurant/
+
+      - name: Fallback de SPA para Pages
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: mockups/app/dist
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

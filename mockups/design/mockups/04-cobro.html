@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Mockup 04 — Cobro</title>
+<style>
+  :root{
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    --clay:#3C5F3A; --clay-deep:#2A4529;
+    --action:#1A1613; --action-soft:#EDE8DF;
+    --ok:#2E6B45; --ok-soft:#E4EFE6; --warn:#8A5A0B; --warn-soft:#FBEED2;
+    --danger:#A3261F; --danger-soft:#F9E3E0;
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --edge:1px solid var(--line);
+    --d-fast:120ms; --d-base:200ms;
+    --ease-out:cubic-bezier(.38,.49,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{width:1280px; height:800px; margin:0; overflow:hidden}
+  body{background:var(--paper); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.35}
+  .app{width:100%; height:100%; display:flex; flex-direction:column}
+
+  .top{flex:none; height:56px; display:flex; align-items:center; justify-content:space-between; padding:0 24px}
+  .brand{display:flex; align-items:baseline; gap:12px; font-size:19px; font-weight:700; letter-spacing:-.01em}
+  .brand span{font-size:15px; font-weight:600; color:var(--ink-soft)}
+  .brand b{color:var(--ink); font-size:19px}
+  .top .right{display:flex; align-items:center; gap:18px}
+  .net{border:0; background:none; font-family:inherit; font-size:13px; font-weight:600; color:var(--ink-soft); cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 2px}
+  .net i{width:7px; height:7px; border-radius:50%; background:var(--ok); display:block}
+  .net.off{color:var(--danger)}
+  .net.off i{background:var(--danger)}
+  .clock{font-size:15px; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+  /* ---------- dos columnas ---------- */
+  .caja{flex:1; min-height:0; display:grid; grid-template-columns:296px 1fr 470px}
+
+  /* ---------- cuentas abiertas ---------- */
+  .cuentas{min-height:0; overflow-y:auto; padding:4px 0 24px 24px; display:flex; flex-direction:column; gap:8px; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent}
+  .cuentas::-webkit-scrollbar{width:8px}
+  .cuentas::-webkit-scrollbar-thumb{background:var(--line-strong); border-radius:4px}
+  .cuentas .label{margin:0 0 6px; height:32px; display:flex; align-items:center}
+  .cta{
+    display:flex; flex-direction:column; gap:3px; text-align:left; width:100%;
+    padding:11px 12px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-sm);
+    font-family:inherit; color:var(--ink); cursor:pointer;
+    transition:background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out)
+  }
+  .cta:hover{border-color:var(--line-strong)}
+  .cta.sel{background:var(--action-soft); border-color:var(--ink-faint)}
+  .cta .fila{display:flex; align-items:baseline; justify-content:space-between; gap:8px}
+  .cta .r{font-size:17px; font-weight:700; letter-spacing:-.01em}
+  .cta .m{font-size:19px; font-weight:600; font-variant-numeric:tabular-nums}
+  .cta .sub{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums; min-height:16px}
+  .cta .marca{margin-top:3px}
+  .stamp{display:inline-block; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:1.5px solid currentColor; border-radius:2px; padding:1px 4px; line-height:1.25; white-space:nowrap}
+  .stamp.warn{color:var(--warn)}
+
+  /* ---------- cuenta ---------- */
+  .cuenta{min-height:0; overflow-y:auto; padding:4px 40px 32px 24px; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent}
+  .cuenta::-webkit-scrollbar{width:8px}
+  .cuenta::-webkit-scrollbar-thumb{background:var(--line-strong); border-radius:4px}
+  .quien{display:flex; align-items:baseline; gap:12px; padding-bottom:14px; border-bottom:1px solid var(--line-strong)}
+  .quien b{font-size:26px; font-weight:700; letter-spacing:-.02em}
+  .quien span{font-size:15px; color:var(--ink-soft)}
+  .quien .t{margin-left:auto; font-variant-numeric:tabular-nums; font-weight:600}
+
+  .lineas{list-style:none; margin:0; padding:0}
+  .li{display:grid; grid-template-columns:34px 1fr auto; gap:12px; padding:13px 0; border-bottom:var(--edge); align-items:baseline}
+  .li .q{font-size:17px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .li .d{min-width:0}
+  .li .n{font-size:17px; font-weight:600}
+  .li .nota{display:flex; gap:6px; font-size:16px; font-weight:700; margin-top:2px}
+  .li .nota .a{color:var(--ink-soft)}
+  .li .p{font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .li.anulada .n, .li.anulada .p{text-decoration:line-through; text-decoration-thickness:1.5px; color:var(--ink-soft)}
+  .li.anulada .q{color:var(--ink-faint)}
+  .li.anulada .nota{font-size:13px; font-weight:600; color:var(--ink-soft); letter-spacing:.01em}
+
+  .cierre{display:flex; align-items:baseline; justify-content:space-between; padding-top:18px; font-size:17px; color:var(--ink-soft)}
+  .cierre b{font-size:19px; color:var(--ink); font-variant-numeric:tabular-nums}
+
+  /* ---------- panel de cobro ---------- */
+  .pago{background:var(--surface); border-left:var(--edge); display:flex; flex-direction:column; min-height:0; padding:24px 24px 22px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent}
+  .pago::-webkit-scrollbar{width:8px}
+  .pago::-webkit-scrollbar-thumb{background:var(--line-strong); border-radius:4px}
+
+  .label{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+  .total{display:flex; align-items:baseline; gap:10px; margin:2px 0 20px}
+  .total b{font-size:52px; font-weight:700; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums}
+  .total span{font-size:15px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+  .medios{display:flex; gap:3px; padding:3px; background:var(--surface-sunken); border:var(--edge); border-radius:var(--r-pill)}
+  .medio{flex:1; min-height:52px; border:0; border-radius:var(--r-pill); background:none; font-family:inherit; font-size:16px; font-weight:600; color:var(--ink-soft); cursor:pointer;
+    transition:color var(--d-fast) var(--ease-out), background-color var(--d-base) var(--ease-out), box-shadow var(--d-base) var(--ease-out)}
+  .medio:hover{color:var(--ink)}
+  .medio[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 0 rgba(26,22,19,.05), 0 2px 6px -3px rgba(26,22,19,.28)}
+
+  .form{margin-top:20px; display:flex; flex-direction:column; gap:14px}
+  .campo{display:flex; flex-direction:column; gap:6px}
+  .campo label{font-size:13px; font-weight:600; color:var(--ink-soft)}
+  .inp{
+    height:56px; width:100%; padding:0 14px; border:1px solid var(--ink-faint); border-radius:var(--r-sm);
+    background:var(--surface); font-family:inherit; font-size:19px; font-weight:600; color:var(--ink);
+    font-variant-numeric:tabular-nums;
+  }
+  .inp:focus{outline:2px solid var(--ink); outline-offset:1px}
+  .atajos{display:flex; gap:8px}
+  .atajo{flex:1; min-height:44px; border:1px solid var(--line-strong); border-radius:var(--r-pill); background:var(--surface); font-family:inherit; font-size:15px; font-weight:600; color:var(--ink); cursor:pointer; font-variant-numeric:tabular-nums}
+  .atajo:hover{background:var(--action-soft)}
+  .atajo.sel{background:var(--action-soft); border-color:var(--ink-faint)}
+
+  .vuelto{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:14px 16px; border-radius:var(--r-sm); background:var(--surface-sunken)}
+  .vuelto span{font-size:15px; font-weight:600; color:var(--ink-soft)}
+  .vuelto b{font-size:30px; font-weight:700; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+  .vuelto.falta b{color:var(--warn)}
+
+  .check{display:flex; align-items:center; gap:12px; min-height:56px; padding:0 2px; background:none; border:0; font-family:inherit; text-align:left; cursor:pointer; color:var(--ink)}
+  .check .box{width:22px; height:22px; border-radius:5px; border:1.5px solid var(--ink-faint); display:flex; align-items:center; justify-content:center; color:transparent; flex:none;
+    transition:background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out)}
+  .check[aria-pressed="true"] .box{background:var(--ok); border-color:var(--ok); color:var(--ink-inverse)}
+  .check .tx{font-size:15px; font-weight:600; line-height:1.3}
+  .check .tx small{display:block; font-size:13px; font-weight:500; color:var(--ink-soft); margin-top:1px}
+
+  .razon{min-height:20px; font-size:13px; font-weight:600; color:var(--warn); margin-top:12px}
+
+  .btn{
+    margin-top:auto;
+    min-height:56px; width:100%; border:1px solid transparent; border-radius:var(--r-pill);
+    background:var(--action); color:var(--ink-inverse); font-family:inherit; font-size:17px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background-color var(--d-fast) var(--ease-out)
+  }
+  .btn:hover{background:#2B241E}
+  .btn:disabled{background:var(--line-strong); color:var(--paper); cursor:not-allowed}
+  .link{margin-top:12px; align-self:center; border:0; background:none; font-family:inherit; font-size:15px; font-weight:600; color:var(--ink-soft); cursor:pointer; text-decoration:underline; text-underline-offset:3px; padding:8px}
+  .link:hover{color:var(--ink)}
+
+  .toast{position:fixed; left:24px; bottom:24px; z-index:40; background:var(--ink); color:var(--ink-inverse); font-size:15px; font-weight:600; padding:12px 16px; border-radius:var(--r-sm); opacity:0; transform:translateY(6px); pointer-events:none; transition:opacity var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out)}
+  .toast.on{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important; animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">Caja <span>·</span> <b>Mesa 6</b></div>
+    <div class="right">
+      <button class="net" id="net" type="button" title="Simular sin conexión"><i></i><span>En línea</span></button>
+      <span class="clock">20:48</span>
+    </div>
+  </div>
+
+  <div class="caja">
+    <section class="cuentas" id="cuentas"></section>
+    <section class="cuenta" id="cuenta"></section>
+
+    <aside class="pago">
+      <span class="label">A cobrar</span>
+      <div class="total"><b id="granTotal">Bs 385</b><span id="items">8 ítems</span></div>
+
+      <div class="medios" role="tablist">
+        <button class="medio" type="button" role="tab" data-medio="efectivo" aria-selected="true">Efectivo</button>
+        <button class="medio" type="button" role="tab" data-medio="qr" aria-selected="false">QR</button>
+        <button class="medio" type="button" role="tab" data-medio="mixto" aria-selected="false">Mixto</button>
+      </div>
+
+      <div class="form" id="form"></div>
+      <div class="razon" id="razon"></div>
+
+      <button class="btn" id="cobrar" type="button">Cobrar y liberar mesa</button>
+      <button class="link" id="fiado" type="button">Cerró sin pago (fiado)</button>
+    </aside>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var CUENTAS = [
+    {id:"m6", ref:"Mesa 6", quien:"Ana", min:72, pidio:true, lineas:[
+      {q:2, d:"Chancho a la cruz", p:45, u:90},
+      {q:2, d:"Picante mixto", n:"sin ají", p:38, u:76},
+      {q:2, d:"Sopa de maní", p:25, u:50},
+      {q:2, d:"Saice", p:30, u:60},
+      {q:2, d:"Pollo a la plancha", p:32, u:64},
+      {q:3, d:"Coca 2 L", p:15, u:45}
+    ], anulada:{q:1, d:"Milanesa con papas", p:35, motivo:"se acabó"}},
+    {id:"m3", ref:"Mesa 3", quien:"Ana", min:31, pidio:false, lineas:[
+      {q:2, d:"Chancho a la cruz", p:45, u:90},
+      {q:3, d:"Sopa de maní", p:25, u:75},
+      {q:2, d:"Coca 2 L", p:15, u:30},
+      {q:1, d:"Fanta 2 L", p:15, u:15}
+    ]},
+    {id:"l1", ref:"#L1", quien:"Luis", min:18, pidio:true, lineas:[
+      {q:1, d:"Chancho a la cruz", p:45, u:45},
+      {q:2, d:"Coca 2 L", p:15, u:30}
+    ]},
+    {id:"m1", ref:"Mesa 1", quien:"Ana", min:24, pidio:false, lineas:[
+      {q:2, d:"Chancho a la cruz", p:45, u:90}
+    ]}
+  ];
+
+  var actual = 0;
+  var medio = "efectivo";
+  var pagaCon = null;
+  var qrConf = false;
+  var mixEf = null, mixQr = null;
+  var TOTAL = 0;
+
+  function money(v){ return "Bs " + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  function num(v){ var n = parseFloat(v); return isNaN(n) ? null : n; }
+
+  /* ---------- cuentas abiertas ---------- */
+  function totalDe(c){ return c.lineas.reduce(function(a, l){ return a + l.u; }, 0); }
+  function fmtMin(m){ if(m < 60) return m + " min"; var h = Math.floor(m / 60), r = m % 60; return h + " h" + (r ? " " + r + " min" : ""); }
+
+  function pintarCuentas(){
+    document.getElementById("cuentas").innerHTML =
+      '<span class="label">Cuentas abiertas</span>' +
+      CUENTAS.map(function(c, i){
+        return '<button class="cta' + (i === actual ? " sel" : "") + '" type="button" data-cuenta="' + i + '">' +
+                 '<span class="fila"><span class="r">' + c.ref + '</span><span class="m">' + money(totalDe(c)) + "</span></span>" +
+                 '<span class="sub"><span>' + fmtMin(c.min) + " · " + c.quien + "</span></span>" +
+                 (c.pidio ? '<span class="marca"><span class="stamp warn">pidió la cuenta</span></span>' : "") +
+               "</button>";
+      }).join("");
+  }
+
+  /* ---------- cuenta ---------- */
+  function pintarCuenta(){
+    var c = CUENTAS[actual];
+    TOTAL = totalDe(c);
+
+    var filas = c.lineas.map(function(l){
+      return '<li class="li"><span class="q">' + l.q + "×</span>" +
+             '<span class="d"><span class="n">' + l.d + "</span>" +
+               (l.n ? '<span class="nota"><span class="a">↳</span><span>' + l.n + "</span></span>" : "") +
+             "</span>" +
+             '<span class="p">' + money(l.u) + "</span></li>";
+    }).join("");
+
+    if(c.anulada){
+      filas += '<li class="li anulada"><span class="q">' + c.anulada.q + "×</span>" +
+               '<span class="d"><span class="n">' + c.anulada.d + "</span>" +
+                 '<span class="nota"><span class="a">↳</span><span>anulada · ' + c.anulada.motivo + "</span></span>" +
+               "</span>" +
+               '<span class="p">' + money(c.anulada.p) + "</span></li>";
+    }
+
+    document.getElementById("cuenta").innerHTML =
+      '<div class="quien"><b>' + c.ref + '</b><span>' + c.quien + ' · 4 lugares</span><span class="t">' + fmtMin(c.min) + "</span></div>" +
+      '<ul class="lineas">' + filas + "</ul>" +
+      '<div class="cierre"><span>' + c.lineas.length + " ítems" + (c.anulada ? " · 1 anulado" : "") + "</span><b>" + money(TOTAL) + "</b></div>";
+
+    document.querySelector(".brand b").textContent = c.ref;
+    document.getElementById("granTotal").textContent = money(TOTAL);
+    document.getElementById("items").textContent = c.lineas.length + " ítems";
+  }
+
+  function elegir(i){
+    actual = i;
+    medio = "efectivo";
+    pagaCon = null; qrConf = false; mixEf = null; mixQr = null;
+    pintarCuentas();
+    pintarCuenta();
+    pintarForm();
+  }
+
+  /* ---------- formulario de pago ---------- */
+  function camposEfectivo(){
+    var vuelto = pagaCon === null ? null : pagaCon - TOTAL;
+    return '<div class="campo"><label for="paga">Paga con</label>' +
+             '<input class="inp" id="paga" type="number" inputmode="decimal" step="1" min="0" placeholder="Bs" value="' + (pagaCon === null ? "" : pagaCon) + '">' +
+           "</div>" +
+           '<div class="atajos">' +
+             '<button class="atajo" type="button" data-atajo="justo">Justo</button>' +
+             '<button class="atajo" type="button" data-atajo="400">Bs 400</button>' +
+             '<button class="atajo" type="button" data-atajo="500">Bs 500</button>' +
+           "</div>" +
+           (pagaCon === null ? "" :
+             '<div class="vuelto' + (vuelto < 0 ? " falta" : "") + '"><span>' + (vuelto < 0 ? "Faltan" : "Vuelto") + "</span><b>" + money(Math.abs(vuelto)) + "</b></div>");
+  }
+
+  function camposQR(){
+    return botonCheck("El pago ya llegó a mi cuenta",
+                      "QR Simple no avisa solo: lo confirmás vos.", qrConf, "qr");
+  }
+
+  function camposMixto(){
+    var suma = (mixEf || 0) + (mixQr || 0);
+    var dif = suma - TOTAL;
+    var linea = "";
+    if(mixEf !== null || mixQr !== null){
+      linea = '<div class="vuelto' + (dif !== 0 ? " falta" : "") + '"><span>' +
+              (dif === 0 ? "Suma justa" : (dif < 0 ? "Faltan" : "Sobran")) + "</span><b>" +
+              money(Math.abs(dif)) + "</b></div>";
+    }
+    return '<div class="campo"><label for="mixEf">Efectivo</label>' +
+             '<input class="inp" id="mixEf" type="number" inputmode="decimal" step="1" min="0" placeholder="Bs" value="' + (mixEf === null ? "" : mixEf) + '"></div>' +
+           '<div class="campo"><label for="mixQr">QR</label>' +
+             '<input class="inp" id="mixQr" type="number" inputmode="decimal" step="1" min="0" placeholder="Bs" value="' + (mixQr === null ? "" : mixQr) + '"></div>' +
+           linea +
+           ((mixQr || 0) > 0 ? botonCheck("El pago del QR ya llegó", "Confirmalo antes de cerrar la mesa.", qrConf, "qr") : "");
+  }
+
+  function botonCheck(titulo, sub, activo, clave){
+    return '<button class="check" type="button" data-check="' + clave + '" aria-pressed="' + activo + '">' +
+             '<span class="box"><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9.2 10 3.2"/></svg></span>' +
+             '<span class="tx">' + titulo + "<small>" + sub + "</small></span>" +
+           "</button>";
+  }
+
+  function razon(){
+    if(medio === "efectivo"){
+      if(pagaCon === null) return "Cargá con cuánto paga, o tocá Justo.";
+      if(pagaCon < TOTAL) return "Faltan " + money(TOTAL - pagaCon) + " para cubrir la cuenta.";
+      return "";
+    }
+    if(medio === "qr") return qrConf ? "" : "Confirmá que el pago llegó a tu cuenta.";
+    var suma = (mixEf || 0) + (mixQr || 0);
+    if(mixEf === null && mixQr === null) return "Repartí el total entre efectivo y QR.";
+    if(suma !== TOTAL) return suma < TOTAL ? "Faltan " + money(TOTAL - suma) + "." : "Sobran " + money(suma - TOTAL) + ".";
+    if((mixQr || 0) > 0 && !qrConf) return "Confirmá que el pago del QR llegó.";
+    return "";
+  }
+
+  function valido(){
+    if(medio === "efectivo") return pagaCon !== null && pagaCon >= TOTAL;
+    if(medio === "qr") return qrConf;
+    var suma = (mixEf || 0) + (mixQr || 0);
+    return suma === TOTAL && ((mixQr || 0) === 0 || qrConf);
+  }
+
+  function pintarForm(){
+    var f = document.getElementById("form");
+    f.innerHTML = medio === "efectivo" ? camposEfectivo() : medio === "qr" ? camposQR() : camposMixto();
+    document.getElementById("razon").textContent = valido() ? "" : razon();
+    document.getElementById("cobrar").disabled = !valido();
+    var medios = document.querySelectorAll(".medio");
+    for(var i = 0; i < medios.length; i++) medios[i].setAttribute("aria-selected", String(medios[i].getAttribute("data-medio") === medio));
+
+    var inputs = f.querySelectorAll("input");
+    for(var k = 0; k < inputs.length; k++) inputs[k].addEventListener("input", cargarNumero);
+  }
+
+  function cargarNumero(ev){
+    var el = ev.target, v = num(el.value);
+    if(el.id === "paga") pagaCon = v;
+    else if(el.id === "mixEf") mixEf = v;
+    else if(el.id === "mixQr") mixQr = v;
+    pintarForm();
+    var otra = document.getElementById(el.id);
+    if(otra){
+      otra.focus();
+      try{ otra.setSelectionRange(otra.value.length, otra.value.length); }catch(e){}
+    }
+  }
+
+  /* ---------- eventos ---------- */
+  document.addEventListener("click", function(ev){
+    var ct = ev.target.closest("[data-cuenta]");
+    if(ct){ elegir(+ct.getAttribute("data-cuenta")); return; }
+
+    var m = ev.target.closest("[data-medio]");
+    if(m){ medio = m.getAttribute("data-medio"); pintarForm(); return; }
+
+    var a = ev.target.closest("[data-atajo]");
+    if(a){
+      var v = a.getAttribute("data-atajo");
+      pagaCon = v === "justo" ? TOTAL : +v;
+      pintarForm();
+      return;
+    }
+
+    var c = ev.target.closest("[data-check]");
+    if(c){ qrConf = !qrConf; pintarForm(); return; }
+
+    if(ev.target.closest("#cobrar")){
+      var c = CUENTAS[actual];
+      var detalle = medio === "efectivo" ? " · vuelto " + money(pagaCon - TOTAL) : medio === "qr" ? " · QR" : " · mixto";
+      toast(c.ref + " cobrada: " + money(TOTAL) + detalle + ". Mesa libre.");
+      document.getElementById("cobrar").disabled = true;
+      return;
+    }
+
+    if(ev.target.closest("#fiado")){
+      toast("Fiado: hace falta el nombre de quién debe");
+    }
+  });
+
+  document.getElementById("net").addEventListener("click", function(){
+    var off = this.classList.toggle("off");
+    this.querySelector("span").textContent = off ? "Sin conexión" : "En línea";
+  });
+
+  var tTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ el.classList.remove("on"); }, 2400);
+  }
+
+  pintarCuentas();
+  pintarCuenta();
+  pintarForm();
+})();
+</script>
+</body>
+</html>

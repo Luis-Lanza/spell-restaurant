@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup 02 — Mapa de mesas</title>
+<style>
+  :root{
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    --clay:#3C5F3A; --clay-deep:#2A4529;
+    --action:#1A1613; --action-soft:#EDE8DF;
+    --ok:#2E6B45; --ok-soft:#E4EFE6; --warn:#8A5A0B; --warn-soft:#FBEED2;
+    --danger:#A3261F; --danger-soft:#F9E3E0;
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --edge:1px solid var(--line);
+    --lift:0 1px 0 rgba(26,22,19,.04), 0 18px 40px -24px rgba(26,22,19,.28);
+    --d-fast:120ms; --d-base:200ms;
+    --ease-out:cubic-bezier(.38,.49,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45}
+  .wrap{max-width:460px;margin:0 auto;padding:36px 35px 44px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--clay);margin:0}
+  h1{margin:8px 0 0;font-size:34px;line-height:1;letter-spacing:-.02em;font-weight:700}
+
+  .stage{display:flex;justify-content:center;margin-top:24px}
+
+  /* ---------- teléfono ---------- */
+  .phone{
+    width:390px; height:844px; flex:none; position:relative;
+    background:var(--paper); border:1px solid var(--line-strong); border-radius:34px;
+    overflow:hidden; display:flex; flex-direction:column; box-shadow:var(--lift);
+  }
+  .status{height:28px; display:flex; align-items:center; justify-content:space-between; padding:0 22px; font-size:11px; font-weight:600; color:var(--ink-soft); flex:none; font-variant-numeric:tabular-nums}
+  .sig{display:inline-flex; gap:3px; background:none; border:0; padding:0; cursor:pointer; font-family:inherit}
+  .sig i{display:block; width:3px; height:8px; background:var(--ink-soft); border-radius:1px}
+  .sig[aria-pressed="true"] i{background:var(--danger)}
+
+  .band{display:none; align-items:center; gap:8px; background:var(--warn-soft); color:var(--warn); font-size:13px; font-weight:600; padding:8px 16px; flex:none}
+  .band.on{display:flex}
+
+  #view{flex:1; display:flex; flex-direction:column; min-height:0}
+
+  /* ---------- las dos pantallas ---------- */
+  .seg{display:flex; gap:3px; margin:8px 16px 0; padding:3px; background:var(--surface-sunken); border:var(--edge); border-radius:var(--r-pill); flex:none}
+  .seg-wrap{flex:none}
+  .opt{
+    flex:1; min-height:56px; border:0; border-radius:var(--r-pill); background:none;
+    font-family:inherit; font-size:16px; font-weight:600; color:var(--ink-soft); cursor:pointer;
+    transition:color var(--d-fast) var(--ease-out), background-color var(--d-base) var(--ease-out), box-shadow var(--d-base) var(--ease-out);
+  }
+  .opt:hover{color:var(--ink)}
+  .opt[aria-selected="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 0 rgba(26,22,19,.05), 0 2px 6px -3px rgba(26,22,19,.28)}
+  .opt:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+
+  .sum{display:flex; align-items:center; gap:9px; margin:10px 16px 0; font-size:15px; color:var(--ink-soft); font-variant-numeric:tabular-nums; flex:none}
+  .sum b{color:var(--ink); font-weight:600}
+  .sum .dot{width:3px; height:3px; border-radius:50%; background:var(--line-strong); flex:none}
+
+  .pager{flex:1; min-height:0; overflow:hidden; touch-action:pan-y; position:relative}
+  .track{display:flex; width:100%; height:100%}
+  .pane{flex:0 0 100%; height:100%; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding:12px 16px 20px}
+  .pane::-webkit-scrollbar{display:none}
+  .dragging, .dragging *{user-select:none; cursor:grabbing}
+
+  /* ---------- pantalla 1: mesas ---------- */
+  .g{display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:minmax(116px,1fr); gap:10px; min-height:100%}
+
+  .mesa{
+    position:relative; display:flex; flex-direction:column; gap:2px; min-height:116px;
+    padding:11px 12px; text-align:left; font-family:inherit; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md);
+    cursor:pointer;
+    transition:background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out), opacity var(--d-fast) var(--ease-out);
+  }
+  .mesa:hover{border-color:var(--line-strong)}
+  .mesa .top{display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:16px}
+  .mesa .lb{font-size:12px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--ink-soft); line-height:1}
+  .mesa .big{font-size:32px; font-weight:700; line-height:1; letter-spacing:-.035em; font-variant-numeric:tabular-nums; margin-top:auto}
+  .mesa .foot{margin-top:auto; display:flex; flex-direction:column; gap:1px}
+  .mesa .amt{font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.2}
+  .mesa .meta{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums; line-height:1.25}
+  .mesa .free-l{font-size:17px; font-weight:600; color:var(--ink-soft); line-height:1.2}
+
+  .mesa.busy{border:2px solid var(--ink); padding:10px 11px}
+  .mesa.due{background:var(--ink); border-color:var(--ink); color:var(--ink-inverse)}
+  .mesa.due .lb{color:rgba(255,253,248,.68)}
+  .mesa.due .meta{color:rgba(255,253,248,.78)}
+
+  .stamp{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; border:1.5px solid currentColor; border-radius:2px; padding:1px 5px; line-height:1.25; white-space:nowrap}
+  .stamp.warn{color:var(--warn)}
+  .stamp.ok{color:var(--ok)}
+  .stamp svg{vertical-align:-1px; margin-right:3px}
+  .mesa.due .stamp.ok{color:var(--ink-inverse)}
+
+  /* ---------- pantalla 2: para llevar ---------- */
+  .llev{
+    position:relative; display:flex; align-items:center; gap:10px; width:100%; min-height:72px;
+    padding:12px; text-align:left; font-family:inherit; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); cursor:pointer;
+    transition:opacity var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
+  }
+  .llev:hover{border-color:var(--line-strong)}
+  .llev + .llev{margin-top:8px}
+  .llev .n{font-size:19px; font-weight:700; letter-spacing:-.01em; font-variant-numeric:tabular-nums; flex:none}
+  .llev .info{flex:1; min-width:0; display:flex; align-items:center; gap:8px}
+  .llev .info .meta{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .llev .amt{font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; flex:none}
+
+  .empty{padding:56px 12px; text-align:center; color:var(--ink-soft)}
+  .empty b{display:block; font-size:17px; font-weight:600; color:var(--ink); margin-bottom:4px}
+  .empty span{font-size:15px}
+
+  /* ---------- barra de acción ---------- */
+  .bar{flex:none; background:var(--surface); border-top:var(--edge); padding:12px 16px 22px; display:flex; flex-direction:column; gap:8px}
+  .btn{min-height:56px; border-radius:var(--r-pill); background:var(--action); color:var(--ink-inverse); font-family:inherit; font-size:17px; font-weight:600; border:1px solid transparent; display:flex; align-items:center; justify-content:center; gap:8px; width:100%; cursor:pointer; transition:background-color var(--d-fast) var(--ease-out)}
+  .btn:hover{background:#2B241E}
+  .btn.soft{background:var(--surface); color:var(--ink); border-color:var(--ink-faint)}
+  .btn.soft:hover{background:var(--action-soft)}
+
+  /* ---------- hoja del pase ---------- */
+  .sheet-wrap{position:absolute; inset:0; z-index:20; display:none}
+  .sheet-wrap.on{display:block}
+  .scrim{position:absolute; inset:0; background:rgba(26,22,19,.3); opacity:0; transition:opacity var(--d-fast) var(--ease-out)}
+  .sheet-wrap.on .scrim{opacity:1}
+  .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--surface); border-radius:var(--r-lg) var(--r-lg) 0 0; padding:10px 16px 22px; transform:translateY(102%); transition:transform var(--d-base) var(--ease-out)}
+  .sheet-wrap.on .sheet{transform:none}
+  .grab{width:40px; height:4px; border-radius:2px; background:var(--line-strong); margin:0 auto 14px}
+  .sh-hd{display:flex; align-items:baseline; gap:10px; padding-bottom:12px}
+  .sh-hd .lb{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ok)}
+  .sh-hd b{margin-left:auto; font-size:19px; font-weight:700; letter-spacing:-.01em}
+  .sh-list{border-top:var(--edge); padding-top:12px; display:flex; flex-direction:column; gap:12px; max-height:320px; overflow-y:auto}
+  .sh-item{display:flex; flex-direction:column; gap:2px}
+  .sh-ln{display:flex; gap:8px; font-size:17px; font-weight:600; line-height:1.3}
+  .sh-ln .q{width:26px; flex:none; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .sh-item .nota{margin-left:34px; font-size:17px; font-weight:700; line-height:1.3}
+  .sh-ft{margin-top:16px; display:flex; flex-direction:column; gap:8px}
+
+  /* ---------- aviso ---------- */
+  .toast{
+    position:absolute; left:16px; right:16px; top:34px; z-index:30;
+    background:var(--ink); color:var(--ink-inverse); font-size:15px; font-weight:600;
+    padding:12px 14px; border-radius:var(--r-sm); box-shadow:var(--lift);
+    opacity:0; transform:translateY(-8px); pointer-events:none;
+    transition:opacity var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out);
+  }
+  .toast.on{opacity:1; transform:none}
+
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important; animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Mockup 02 · celular 390 × 844</p>
+  <h1>Mapa de mesas</h1>
+
+  <div class="stage">
+    <div class="phone">
+      <div class="status">
+        <span>19:48</span>
+        <button class="sig" id="sig" type="button" aria-pressed="false" title="Simular sin conexión" aria-label="Simular sin conexión">
+          <i></i><i></i><i></i><i></i>
+        </button>
+      </div>
+
+      <div class="band" id="band">
+        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v6M8 12.6v.1"/><circle cx="8" cy="8" r="6.6"/></svg>
+        Sin conexión · se guarda igual
+      </div>
+
+      <div id="view"></div>
+      <div class="sheet-wrap" id="pase"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MESERO = "Ana";
+  var VENTA_DIA = 1240;
+  var DUR = 200;
+  var EASE = "cubic-bezier(.38,.49,0,1)";
+
+  var mesas = [
+    {n:1, st:"busy", amt:145, min:32, who:"Ana",  seats:4, listos:[{q:1, d:"Sopa de maní"}]},
+    {n:2, st:"free", seats:4, listos:[]},
+    {n:3, st:"busy", amt:210, min:48, who:"Ana",  seats:6, listos:[{q:2, d:"Sopa de maní"}, {q:1, d:"Saice", n:"el arroz aparte"}]},
+    {n:4, st:"busy", amt:75,  min:12, who:"Luis", seats:2, listos:[]},
+    {n:5, st:"free", seats:4, listos:[]},
+    {n:6, st:"due",  amt:385, min:72, who:"Ana",  seats:6, listos:[]},
+    {n:7, st:"free", seats:2, listos:[]},
+    {n:8, st:"busy", amt:90,  min:8,  who:"Luis", seats:4, listos:[{q:1, d:"Chicharrón de chancho", n:"bien cocido"}]}
+  ];
+  var llev = [
+    {n:1, amt:75, min:18, listos:[{q:1, d:"Sopa de maní"}, {q:1, d:"Coca 2 L"}]},
+    {n:2, amt:38, min:9,  listos:[]},
+    {n:3, amt:60, min:27, listos:[{q:1, d:"Saice"}]}
+  ];
+
+  var pane = 0;            /* 0 = mesas, 1 = para llevar */
+  var seq = 4;
+  var scrolls = [0, 0];
+
+  var view = document.getElementById("view");
+  var toastEl = document.getElementById("toast");
+  var tTimer = null;
+
+  /* ---------- formato ---------- */
+  function money(v){
+    return "Bs " + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  function fmtMin(m){
+    if(m < 60) return m + " min";
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + " h" + (r ? " " + r + " min" : "");
+  }
+  function selloListos(n){
+    if(!n) return "";
+    return '<span class="stamp ok"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9.2 10 3.2"/></svg>' + n + " listo" + (n > 1 ? "s" : "") + "</span>";
+  }
+  function abiertas(){
+    return mesas.filter(function(m){ return m.st !== "free"; }).length;
+  }
+  function buscarMesa(n){ return mesas.filter(function(m){ return m.n === n; })[0]; }
+  function buscarLlev(n){ return llev.filter(function(c){ return c.n === n; })[0]; }
+  function listosDe(o){ return o.listos || []; }
+
+  /* ---------- pantalla 1 ---------- */
+  function cardMesa(m){
+    var cls = "mesa " + (m.st === "free" ? "free" : m.st === "due" ? "due" : "busy");
+    var foot;
+    if(m.st === "free"){
+      foot = '<span class="free-l">Libre</span><span class="meta">' + m.seats + (m.seats > 1 ? " lugares" : " lugar") + "</span>";
+    }else if(m.st === "due"){
+      foot = '<span class="amt">' + money(m.amt) + '</span><span class="meta">Por cobrar · ' + fmtMin(m.min) + "</span>";
+    }else{
+      foot = '<span class="amt">' + money(m.amt) + '</span><span class="meta">' + fmtMin(m.min) + " · " + m.who + "</span>";
+    }
+    return '<button class="' + cls + '" type="button" data-mesa="' + m.n + '">' +
+             '<span class="top"><span class="lb">Mesa</span>' + selloListos(listosDe(m).length) + "</span>" +
+             '<span class="big">' + m.n + "</span>" +
+             '<span class="foot">' + foot + "</span>" +
+           "</button>";
+  }
+
+  function paneMesas(){
+    return '<div class="pane" data-pane="0"><div class="g">' + mesas.map(cardMesa).join("") + "</div></div>";
+  }
+
+  /* ---------- pantalla 2 ---------- */
+  function paneLlevar(){
+    var body;
+    if(!llev.length){
+      body = '<div class="empty"><b>Sin cuentas para llevar</b><span>Las cuentas de mostrador aparecen acá con su número.</span></div>';
+    }else{
+      body = llev.map(function(c){
+        return '<button class="llev" type="button" data-llev="' + c.n + '">' +
+                 '<span class="n">#L' + c.n + "</span>" +
+                 '<span class="info"><span class="meta">' + fmtMin(c.min) + "</span>" + selloListos(listosDe(c).length) + "</span>" +
+                 '<span class="amt">' + money(c.amt) + "</span>" +
+               "</button>";
+      }).join("");
+    }
+    return '<div class="pane" data-pane="1">' + body + "</div>";
+  }
+
+  /* ---------- cabecera ---------- */
+  function pestañas(){
+    return '<div class="seg" role="tablist">' +
+      '<button class="opt" type="button" role="tab" data-go="0" aria-selected="' + (pane === 0) + '">Mesas</button>' +
+      '<button class="opt" type="button" role="tab" data-go="1" aria-selected="' + (pane === 1) + '">Para llevar</button>' +
+    "</div>";
+  }
+  function resumen(){
+    var primero = pane === 0
+      ? "<b>" + abiertas() + " abiertas</b>"
+      : "<b>" + llev.length + (llev.length === 1 ? " cuenta" : " cuentas") + "</b>";
+    return primero +
+      '<span class="dot"></span><b>' + money(VENTA_DIA) + "</b><span>hoy</span>" +
+      '<span class="dot"></span><span class="stamp warn">2 agotados</span>';
+  }
+
+  /* ---------- barra ---------- */
+  function barra(){
+    if(pane === 1) return '<div class="bar"><button class="btn" type="button" data-act="nueva">+ Nueva cuenta</button></div>';
+    return "";
+  }
+
+  /* ---------- render ---------- */
+  function guardarScroll(){
+    var p = view.querySelectorAll(".pane");
+    if(p[0]) scrolls[0] = p[0].scrollTop;
+    if(p[1]) scrolls[1] = p[1].scrollTop;
+  }
+
+  function render(){
+    guardarScroll();
+    view.innerHTML =
+      '<div class="seg-wrap">' + pestañas() + '<div class="sum">' + resumen() + "</div></div>" +
+      '<div class="pager"><div class="track">' + paneMesas() + paneLlevar() + "</div></div>" +
+      '<div id="barwrap">' + barra() + "</div>";
+
+    var track = view.querySelector(".track");
+    track.style.transition = "none";
+    track.style.transform = "translateX(" + (-pane * 100) + "%)";
+
+    var p = view.querySelectorAll(".pane");
+    if(p[0]) p[0].scrollTop = scrolls[0];
+    if(p[1]) p[1].scrollTop = scrolls[1];
+  }
+
+  function actualizar(){
+    var opts = view.querySelectorAll(".seg .opt");
+    for(var i = 0; i < opts.length; i++) opts[i].setAttribute("aria-selected", String(i === pane));
+    var s = view.querySelector(".sum");
+    if(s) s.innerHTML = resumen();
+    var bw = document.getElementById("barwrap");
+    if(bw) bw.innerHTML = barra();
+  }
+
+  function irA(i, animar){
+    if(i < 0 || i > 1 || i === pane) return;
+    pane = i;
+    var track = view.querySelector(".track");
+    if(track){
+      track.style.transition = animar ? "transform " + DUR + "ms " + EASE : "none";
+      track.style.transform = "translateX(" + (-pane * 100) + "%)";
+    }
+    actualizar();
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ toastEl.classList.remove("on"); }, 2400);
+  }
+
+  /* ---------- acciones ---------- */
+  function abrirMesa(m){
+    if(listosDe(m).length){ abrirPase("m", m); return; }
+    if(m.st === "free"){
+      m.st = "busy"; m.amt = 0; m.min = 0; m.who = MESERO; m.listos = [];
+      render();
+      toast("Mesa " + m.n + " abierta · " + MESERO);
+    }else if(m.st === "due"){
+      toast("Va a la caja a cobrar la mesa " + m.n);
+    }else{
+      toast("Va a la comanda de la mesa " + m.n);
+    }
+  }
+
+  function abrirLlevar(c){
+    if(listosDe(c).length){ abrirPase("l", c); return; }
+    toast("Va a la comanda de #L" + c.n);
+  }
+
+  function nuevaCuenta(){
+    var c = {n:seq++, amt:0, min:0, listos:[]};
+    llev.push(c);
+    render();
+    toast("Cuenta #L" + c.n + " abierta");
+  }
+
+  /* ---------- clics ---------- */
+  var suppressClick = false;
+
+  view.addEventListener("click", function(ev){
+    if(suppressClick){ suppressClick = false; return; }
+
+    var go = ev.target.closest("[data-go]");
+    if(go){ irA(+go.getAttribute("data-go"), true); return; }
+
+    var act = ev.target.closest("[data-act]");
+    if(act){
+      if(act.getAttribute("data-act") === "nueva"){ nuevaCuenta(); return; }
+    }
+
+    var card = ev.target.closest("[data-mesa]");
+    if(card){ abrirMesa(buscarMesa(+card.getAttribute("data-mesa"))); return; }
+
+    var fila = ev.target.closest("[data-llev]");
+    if(fila){ abrirLlevar(buscarLlev(+fila.getAttribute("data-llev"))); }
+  });
+
+  /* ---------- arrastre horizontal ---------- */
+  var drag = null;
+
+  view.addEventListener("pointerdown", function(ev){
+    suppressClick = false;
+    if(ev.button) return;
+    if(ev.target.closest(".bar") || ev.target.closest(".seg")) return;
+    var track = view.querySelector(".track");
+    if(!track) return;
+    drag = {x:ev.clientX, y:ev.clientY, dx:0, eixo:null, moved:false, id:ev.pointerId, track:track};
+    track.style.transition = "none";
+  }, true);
+
+  view.addEventListener("pointermove", function(ev){
+    if(!drag || ev.pointerId !== drag.id) return;
+    var mx = ev.clientX - drag.x, my = ev.clientY - drag.y;
+
+    if(!drag.eixo){
+      if(Math.abs(mx) < 12 && Math.abs(my) < 12) return;
+      drag.eixo = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+      if(drag.eixo === "x"){
+        try{ view.setPointerCapture(ev.pointerId); }catch(e){}
+        view.classList.add("dragging");
+      }
+    }
+    if(drag.eixo !== "x") return;
+
+    drag.moved = true;
+    drag.dx = mx;
+    var tope = (pane === 0 && mx > 0) || (pane === 1 && mx < 0);
+    var off = tope ? mx * 0.32 : mx;
+    drag.track.style.transform = "translateX(calc(" + (-pane * 100) + "% + " + off + "px))";
+  }, true);
+
+  function finArrastre(){
+    if(!drag) return;
+    var d = drag;
+    drag = null;
+    view.classList.remove("dragging");
+    try{ view.releasePointerCapture(d.id); }catch(e){}
+    if(d.eixo !== "x") return;
+
+    if(d.moved) suppressClick = true;
+    var destino = pane;
+    if(d.dx < -56) destino = Math.min(1, pane + 1);
+    else if(d.dx > 56) destino = Math.max(0, pane - 1);
+
+    if(destino === pane){
+      d.track.style.transition = "transform " + DUR + "ms " + EASE;
+      d.track.style.transform = "translateX(" + (-pane * 100) + "%)";
+    }else{
+      irA(destino, true);
+    }
+  }
+  view.addEventListener("pointerup", finArrastre, true);
+  view.addEventListener("pointercancel", finArrastre, true);
+
+  /* ---------- red ---------- */
+  document.getElementById("sig").addEventListener("click", function(){
+    var on = this.getAttribute("aria-pressed") === "true";
+    this.setAttribute("aria-pressed", on ? "false" : "true");
+    document.getElementById("band").classList.toggle("on", !on);
+  });
+
+  /* ---------- hoja del pase ---------- */
+  var paseEl = document.getElementById("pase");
+  var paseAbierto = null;
+
+  function abrirPase(tipo, o){
+    var items = listosDe(o);
+    var nombre = tipo === "m" ? "Mesa " + o.n : "#L" + o.n;
+    paseAbierto = tipo + o.n;
+    paseEl.innerHTML =
+      '<div class="scrim" data-act="cerrar"></div>' +
+      '<div class="sheet" role="dialog" aria-label="Platos listos de ' + nombre + '">' +
+        '<div class="grab"></div>' +
+        '<div class="sh-hd"><span class="lb">En el pase</span><b>' + nombre + "</b></div>" +
+        '<div class="sh-list">' + items.map(function(it){
+          return '<div class="sh-item"><div class="sh-ln"><span class="q">' + it.q + "×</span><span>" + it.d + "</span></div>" +
+                 (it.n ? '<div class="nota">↳ ' + it.n + "</div>" : "") + "</div>";
+        }).join("") + "</div>" +
+        '<div class="sh-ft">' +
+          '<button class="btn" type="button" data-act="llevar">Ya los llevé</button>' +
+          '<button class="btn soft" type="button" data-act="comanda">Agregar pedido</button>' +
+        "</div>" +
+      "</div>";
+    paseEl.style.display = "block";
+    requestAnimationFrame(function(){ paseEl.classList.add("on"); });
+  }
+
+  function cerrarPase(){
+    paseAbierto = null;
+    paseEl.classList.remove("on");
+    setTimeout(function(){ if(!paseEl.classList.contains("on")) paseEl.style.display = "none"; }, 220);
+  }
+
+  paseEl.addEventListener("click", function(ev){
+    var a = ev.target.closest("[data-act]");
+    if(!a || !paseAbierto) return;
+    var act = a.getAttribute("data-act");
+    var tipo = paseAbierto.charAt(0), n = +paseAbierto.slice(1);
+    if(act === "cerrar"){ cerrarPase(); return; }
+    if(act === "comanda"){
+      cerrarPase();
+      toast(tipo === "m" ? "Va a la comanda de la mesa " + n : "Va a la comanda de #L" + n);
+      return;
+    }
+    if(act === "llevar"){
+      var o = tipo === "m" ? buscarMesa(n) : buscarLlev(n);
+      var cuantos = listosDe(o).length;
+      o.listos = [];
+      cerrarPase();
+      render();
+      toast((tipo === "m" ? "Mesa " + n : "#L" + n) + " · " + (cuantos === 1 ? "1 plato en la mesa" : cuantos + " platos en la mesa"));
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

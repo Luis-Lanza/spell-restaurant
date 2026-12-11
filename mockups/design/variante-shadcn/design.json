@@ -1,0 +1,14 @@
+{
+  "title": "Variante shadcn",
+  "brief": "Comparar el sistema propio con los componentes de shadcn manteniendo la paleta Verde valle, para decidir qué parte del producto conviene construir con la librería",
+  "feature": "odd/tasks/prd-restaurante-v2.md",
+  "artboards": [
+    {
+      "file": "01-comparacion.html",
+      "title": "Comparación lado a lado",
+      "tradeoff": "Muestra la brecha de tamaño y semántica de estado de un vistazo; no permite clickear los componentes reales de shadcn",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

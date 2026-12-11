@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mockup 07 — Portada</title>
+<style>
+  :root{
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    --clay:#3C5F3A; --clay-deep:#2A4529; --maize:#D9A03C;
+    --action:#1A1613; --action-soft:#EDE8DF;
+    --ok:#2E6B45; --warn:#8A5A0B; --danger:#A3261F;
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --edge:1px solid var(--line);
+    --d-fast:120ms; --d-base:200ms;
+    --ease-out:cubic-bezier(.38,.49,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{width:1440px; height:900px; margin:0; overflow:hidden}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--font); font-size:17px; line-height:1.35;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{width:100%; height:100%; display:flex}
+
+  /* ---------- registro de marca ---------- */
+  .marca{
+    flex:1; min-width:0; background:var(--clay-deep); color:var(--paper);
+    padding:56px 72px; display:flex; flex-direction:column;
+  }
+  .marca-top{display:flex; align-items:center; justify-content:space-between}
+  .eyebrow{
+    font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:rgba(246,243,237,.72);
+  }
+  .net{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:rgba(246,243,237,.72)}
+  .net i{width:7px; height:7px; border-radius:50%; background:#8FC49B; display:block}
+
+  .marca-medio{flex:1; display:flex; flex-direction:column; justify-content:center}
+  .logo{
+    margin:0; display:flex; flex-direction:column; gap:12px; color:var(--paper);
+  }
+  .logo-chico{
+    font-size:16px; font-weight:700; letter-spacing:.24em; text-transform:uppercase;
+    color:rgba(246,243,237,.82); padding-left:4px;
+  }
+  .logo-grande{
+    display:block; font-size:118px; line-height:.95; font-weight:700; letter-spacing:-.045em;
+  }
+  .regla{
+    width:72px; height:3px; background:var(--maize); display:block; margin:28px 0 24px;
+    transform-origin:left center;
+  }
+  .bajada{
+    margin:0; max-width:26ch; font-size:20px; line-height:1.45;
+    color:rgba(246,243,237,.8); font-weight:500;
+  }
+  .marca-pie{font-size:14px; font-weight:600; color:rgba(246,243,237,.72); letter-spacing:.02em}
+
+  /* ---------- la entrada ---------- */
+  .entrada{
+    width:560px; flex:none; background:var(--paper); border-left:1px solid rgba(26,22,19,.14);
+    padding:56px; display:flex; flex-direction:column;
+  }
+  .entrada-top{display:flex; align-items:baseline; justify-content:space-between; flex:none}
+  .fecha{font-size:13px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+  .hora{font-size:15px; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+  .cuerpo{flex:1; display:flex; flex-direction:column; justify-content:center; min-height:0}
+  h2{margin:0 0 6px; font-size:29px; font-weight:700; letter-spacing:-.015em}
+  .ayuda{margin:0 0 26px; font-size:16px; color:var(--ink-soft)}
+
+  .modo{
+    width:100%; min-height:96px; display:flex; align-items:center; justify-content:space-between; gap:16px;
+    padding:18px 22px; margin-bottom:12px; text-align:left;
+    background:var(--surface); border:1px solid var(--line-strong); border-radius:var(--r-md);
+    font-family:inherit; color:var(--ink); cursor:pointer;
+    transition:border-color var(--d-fast) var(--ease-out), background-color var(--d-fast) var(--ease-out);
+  }
+  .modo:hover{border-color:var(--ink); background:var(--surface)}
+  .modo:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .modo-txt b{display:block; font-size:21px; font-weight:700; letter-spacing:-.01em}
+  .modo-txt span{display:block; margin-top:3px; font-size:15px; color:var(--ink-soft)}
+  .modo-tecla{
+    flex:none; width:34px; height:34px; display:grid; place-items:center;
+    border:1px solid var(--line-strong); border-radius:9px;
+    font-size:15px; font-weight:700; color:var(--ink-faint);
+  }
+
+  /* ---------- PIN ---------- */
+  .pin[hidden]{display:none}
+  .pin{display:flex; flex-direction:column}
+  .volver{
+    align-self:flex-start; display:inline-flex; align-items:center; gap:6px;
+    margin-bottom:18px; padding:6px 0; border:0; background:none;
+    font-family:inherit; font-size:15px; font-weight:600; color:var(--ink-soft);
+    cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+  }
+  .volver:hover{color:var(--ink)}
+
+  .puntos{display:flex; gap:14px; margin:22px 0 4px}
+  .puntos i{
+    width:15px; height:15px; border-radius:50%;
+    border:1.5px solid var(--ink-faint); background:transparent;
+    transition:background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
+  }
+  .puntos i.on{background:var(--ink); border-color:var(--ink)}
+  .err{margin:0 0 14px; font-size:14px; font-weight:600; color:var(--danger); min-height:20px}
+
+  .teclado{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .tk{
+    height:66px; border:1px solid var(--line-strong); border-radius:var(--r-sm);
+    background:var(--surface); font-family:inherit; font-size:23px; font-weight:600; color:var(--ink);
+    cursor:pointer; font-variant-numeric:tabular-nums;
+    transition:background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out);
+  }
+  .tk:hover{background:var(--action-soft)}
+  .tk:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .tk.acc{background:transparent; display:grid; place-items:center}
+  .tk.acc[data-acc="borrar"]{border-color:var(--danger); color:var(--danger)}
+  .tk.acc[data-acc="ok"]{border-color:var(--ok); color:var(--ok)}
+  .tk.acc svg{display:block}
+
+  .toast{
+    position:fixed; left:50%; bottom:40px; transform:translate(-50%,14px);
+    background:var(--ink); color:var(--ink-inverse); font-size:16px; font-weight:600;
+    padding:13px 22px; border-radius:var(--r-pill); opacity:0; pointer-events:none;
+    transition:opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:1ms !important; transition-duration:1ms !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <section class="marca">
+    <div class="marca-top">
+      <span class="eyebrow">Cocina chaqueña</span>
+      <span class="net"><i></i>En línea</span>
+    </div>
+
+    <div class="marca-medio">
+      <h1 class="logo" aria-label="La Casa del Chaqueño">
+        <span class="logo-chico">La Casa del</span>
+        <span class="logo-grande">Chaqueño</span>
+      </h1>
+      <span class="regla"></span>
+      <p class="bajada">El menú del día, la comanda y la caja en un solo lugar.</p>
+    </div>
+
+    <div class="marca-pie">Yacuiba · Tarija</div>
+  </section>
+
+  <section class="entrada">
+    <div class="entrada-top">
+      <span class="fecha">miércoles 10 de diciembre</span>
+      <span class="hora">08:40</span>
+    </div>
+
+    <div class="cuerpo">
+      <div id="modos">
+        <h2>¿Cómo entrás?</h2>
+        <p class="ayuda">La laptop es la misma. El modo decide qué se ve y qué se puede tocar.</p>
+
+        <button class="modo" id="mCocina" type="button">
+          <span class="modo-txt"><b>Cocina</b><span>Pantalla completa · teclas 1 y 2</span></span>
+          <span class="modo-tecla">1</span>
+        </button>
+
+        <button class="modo" id="mCaja" type="button">
+          <span class="modo-txt"><b>Caja</b><span>Con PIN · cobrar y cerrar el día</span></span>
+          <span class="modo-tecla">2</span>
+        </button>
+      </div>
+
+      <div class="pin" id="pin" hidden>
+        <button class="volver" id="volver" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>Volver</button>
+        <h2>PIN de caja</h2>
+        <p class="ayuda">Cuatro dígitos. La caja no se abre con la pantalla sola.</p>
+
+        <div class="puntos" id="puntos" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="err" id="errPin">&nbsp;</p>
+
+        <div class="teclado" id="teclado">
+          <button class="tk" type="button" data-n="1">1</button>
+          <button class="tk" type="button" data-n="2">2</button>
+          <button class="tk" type="button" data-n="3">3</button>
+          <button class="tk" type="button" data-n="4">4</button>
+          <button class="tk" type="button" data-n="5">5</button>
+          <button class="tk" type="button" data-n="6">6</button>
+          <button class="tk" type="button" data-n="7">7</button>
+          <button class="tk" type="button" data-n="8">8</button>
+          <button class="tk" type="button" data-n="9">9</button>
+          <button class="tk acc" type="button" data-acc="borrar" aria-label="Borrar el último dígito" title="Borrar">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9L3 12l6 7h12z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>
+          </button>
+          <button class="tk" type="button" data-n="0">0</button>
+          <button class="tk acc" type="button" data-acc="ok" aria-label="Entrar con el PIN" title="Entrar">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EASE = "cubic-bezier(.38,.49,0,1)";
+
+  var pin = "";
+
+  /* ---------- entrada de la portada ---------- */
+  if(!sinMovimiento){
+    var logo = document.querySelector(".logo");
+    var regla = document.querySelector(".regla");
+    var bajada = document.querySelector(".bajada");
+    var entrada = document.querySelector(".entrada");
+
+    logo.animate([
+      {opacity:0, transform:"translateY(16px)"},
+      {opacity:1, transform:"none"}
+    ], {duration:280, easing:EASE, fill:"backwards"});
+    if(regla){
+      regla.animate([
+        {transform:"scaleX(0)"},
+        {transform:"scaleX(1)"}
+      ], {duration:280, delay:90, easing:EASE, fill:"backwards"});
+    }
+
+    bajada.animate([
+      {opacity:0},
+      {opacity:1}
+    ], {duration:280, delay:160, easing:"ease-out", fill:"backwards"});
+
+    entrada.animate([
+      {opacity:0, transform:"translateX(10px)"},
+      {opacity:1, transform:"none"}
+    ], {duration:240, delay:80, easing:EASE, fill:"backwards"});
+  }
+
+  /* ---------- modos ---------- */
+  function irAPin (){
+    document.getElementById("modos").hidden = true;
+    document.getElementById("pin").hidden = false;
+    pin = "";
+    pintarPuntos();
+    document.getElementById("errPin").textContent = "\u00a0";
+    var p = document.getElementById("pin");
+    if(!sinMovimiento){
+      p.animate([{opacity:0, transform:"translateY(8px)"}, {opacity:1, transform:"none"}],
+        {duration:180, easing:EASE});
+    }
+  }
+
+  function volverAModos(){
+    document.getElementById("pin").hidden = true;
+    document.getElementById("modos").hidden = false;
+    document.getElementById("errPin").textContent = "\u00a0";
+    pin = "";
+    pintarPuntos();
+  }
+
+  function pintarPuntos(){
+    var ps = document.querySelectorAll("#puntos i");
+    for(var i = 0; i < ps.length; i++) ps[i].classList.toggle("on", i < pin.length);
+  }
+
+  document.getElementById("mCocina").addEventListener("click", function(){
+    toast("Entrando en modo Cocina · sin PIN");
+  });
+
+  document.getElementById("mCaja").addEventListener("click", irAPin);
+  document.getElementById("volver").addEventListener("click", volverAModos);
+
+  /* ---------- teclado numérico ---------- */
+  function meter(d){
+    if(pin.length >= 4) return;
+    pin += d;
+    pintarPuntos();
+    if(pin.length === 4) entrar();
+  }
+
+  function borrar(){
+    pin = pin.slice(0, -1);
+    pintarPuntos();
+    document.getElementById("errPin").textContent = "\u00a0";
+  }
+
+  function entrar(){
+    if(pin.length < 4){
+      document.getElementById("errPin").textContent = "Faltan dígitos: el PIN tiene 4.";
+      return;
+    }
+    toast("Modo Caja abierto · 08:40");
+  }
+
+  document.getElementById("teclado").addEventListener("click", function(ev){
+    var b = ev.target.closest("button");
+    if(!b) return;
+
+    if(b.getAttribute("data-n") !== null){ meter(b.getAttribute("data-n")); return; }
+    var acc = b.getAttribute("data-acc");
+    if(acc === "borrar"){ borrar(); return; }
+    if(acc === "ok"){ entrar(); return; }
+  });
+
+  document.addEventListener("keydown", function(ev){
+    var enPin = !document.getElementById("pin").hidden;
+
+    if(!enPin){
+      if(ev.key === "1"){ document.getElementById("mCocina").click(); }
+      if(ev.key === "2"){ document.getElementById("mCaja").click(); }
+      return;
+    }
+
+    if(ev.key === "Escape"){ volverAModos(); return; }
+    if(ev.key === "Backspace"){ ev.preventDefault(); borrar(); return; }
+    if(ev.key === "Enter"){ entrar(); return; }
+    if(/^[0-9]$/.test(ev.key)){ meter(ev.key); }
+  });
+
+  /* ---------- toast ---------- */
+  var tTimer = null;
+  function toast(msg){
+    var el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("on");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function(){ el.classList.remove("on"); }, 2600);
+  }
+})();
+</script>
+</body>
+</html>

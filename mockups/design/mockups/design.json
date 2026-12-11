@@ -1,0 +1,56 @@
+{
+  "title": "Mockups de operación",
+  "brief": "Las seis pantallas del PRD más la portada, dibujadas con el sistema cerrado: estado con sello, cantidad con nivel y nota con riel. La portada es el único artboard del registro de marca",
+  "feature": "odd/tasks/prd-restaurante-v2.md",
+  "artboards": [
+    {
+      "file": "01-toma-de-comanda.html",
+      "title": "01 · Toma de comanda",
+      "tradeoff": "Tablero del ancho de un celular, sin paneles de análisis: solo el título y la pantalla funcionando",
+      "width": 460,
+      "height": 1000
+    },
+    {
+      "file": "02-mapa-de-mesas.html",
+      "title": "02 · Mapa de mesas",
+      "tradeoff": "Ocho mesas en una sola pantalla, sin scroll: la grilla entra completa para que el salón se lea de un vistazo",
+      "width": 460,
+      "height": 1010
+    },
+    {
+      "file": "03-cocina.html",
+      "title": "03 · Cocina",
+      "tradeoff": "Tres columnas a la vez: el cocinero ve el panorama completo aunque cada tarjeta cambie de columna al avanzar",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "04-cobro.html",
+      "title": "04 · Cobro",
+      "tradeoff": "Tres columnas: las cuentas abiertas, la cuenta elegida y el cobro fijo. La dueña salta de mesa en mesa sin salir de la pantalla",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "05-cierre.html",
+      "title": "05 · Cierre de caja",
+      "tradeoff": "La resta del día en una sola columna con sus signos, y el resto del día (fiados, porciones, insumos) en un panel al costado",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "06-preparacion.html",
+      "title": "06 · Preparación del día",
+      "tradeoff": "Dos pestañas y una tabla por vez, y acá vive también la carta: crear y editar platos (precio incluido) e insumos (unidad, precio y umbral), sin una pantalla aparte",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "file": "07-portada.html",
+      "title": "07 · Portada",
+      "tradeoff": "Los dos registros enfrentados: la marca ocupa media pantalla en clay con tipografía de display, y la entrada real (Cocina o Caja con PIN) queda en un panel sobrio de papel. La identidad no acciona: el botón nunca se pinta de clay",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<title>Mockup 03 — Cocina</title>
+<style>
+  :root{
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    --clay:#3C5F3A; --clay-deep:#2A4529;
+    --action:#1A1613; --action-soft:#EDE8DF;
+    --ok:#2E6B45; --ok-soft:#E4EFE6; --warn:#8A5A0B; --warn-soft:#FBEED2;
+    --danger:#A3261F; --danger-soft:#F9E3E0;
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --edge:1px solid var(--line);
+    --d-fast:120ms; --d-base:200ms;
+    --ease-out:cubic-bezier(.38,.49,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{width:1280px; height:800px; margin:0; overflow:hidden}
+  body{background:var(--paper); color:var(--ink); font-family:var(--font); font-size:17px; line-height:1.35}
+  .app{width:100%; height:100%; display:flex; flex-direction:column}
+
+  /* ---------- barra superior ---------- */
+  .top{flex:none; height:56px; display:flex; align-items:center; justify-content:space-between; padding:0 24px}
+  .brand{display:flex; align-items:center; gap:10px; font-size:19px; font-weight:700; letter-spacing:-.01em}
+  .brand i{width:10px; height:10px; border-radius:50%; background:var(--clay); display:block}
+  .top .right{display:flex; align-items:center; gap:20px}
+  .net{border:0; background:none; font-family:inherit; font-size:13px; font-weight:600; color:var(--ink-soft); cursor:pointer; display:inline-flex; align-items:center; gap:6px; padding:6px 2px}
+  .net i{width:7px; height:7px; border-radius:50%; background:var(--ok); display:block}
+  .net.off{color:var(--danger)}
+  .net.off i{background:var(--danger)}
+  .clock{font-size:15px; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+
+  .band{display:none; align-items:center; gap:8px; background:var(--warn-soft); color:var(--warn); font-size:13px; font-weight:600; padding:8px 24px; flex:none}
+  .band.on{display:flex}
+
+  /* ---------- columnas ---------- */
+  .cols{flex:1; min-height:0; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; padding:0 20px 20px}
+  .col{display:flex; flex-direction:column; min-height:0; background:var(--surface-sunken); border-radius:var(--r-lg); overflow:hidden; transition:background-color var(--d-base) var(--ease-out), box-shadow var(--d-base) var(--ease-out)}
+  .colhead{flex:none; height:46px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; border-bottom:1px solid var(--line-strong)}
+  .colhead .t{display:flex; flex-direction:column; gap:1px}
+  .colhead b{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft)}
+  .colhead .sub{font-size:11px; font-weight:600; color:var(--ink-faint); letter-spacing:.02em}
+  .colhead span.n{font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink)}
+  .colhead span.n.verde{color:var(--ok)}
+  .colbody{flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:12px; display:flex; flex-direction:column; gap:12px; scrollbar-width:thin; scrollbar-color:var(--line-strong) transparent}
+  .colbody::-webkit-scrollbar{width:8px}
+  .colbody::-webkit-scrollbar-thumb{background:var(--line-strong); border-radius:4px}
+  .vacio{color:var(--ink-soft); font-size:15px; text-align:center; padding:24px 8px}
+
+  /* ---------- comanda ---------- */
+  .com{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:12px 14px 10px; display:flex; flex-direction:column; gap:8px; cursor:grab; touch-action:none}
+  .com.enter{animation:entra var(--d-base) var(--ease-out) both}
+  @keyframes entra{from{opacity:0; transform:translateY(-4px)} to{opacity:1; transform:none}}
+  .com.dragging{opacity:.3}
+  .com.ghost{position:fixed; z-index:50; margin:0; cursor:grabbing; pointer-events:none; box-shadow:0 20px 44px -22px rgba(26,22,19,.5); border-color:var(--line-strong); transform:scale(1.03); opacity:.98}
+  body.arrastrando, body.arrastrando *{user-select:none; cursor:grabbing}
+  .col.drop{box-shadow:inset 0 0 0 2px var(--ink); background:var(--action-soft)}
+
+  .com .hd{display:flex; align-items:baseline; gap:10px}
+  .com .ref{font-size:19px; font-weight:700; letter-spacing:-.01em}
+  .com .hora{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .com .min{margin-left:auto; font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .com .min small{font-size:12px; font-weight:600; color:var(--ink-soft); letter-spacing:.02em}
+
+  .lineas{display:flex; flex-direction:column; border-top:var(--edge)}
+  .ln{
+    display:flex; align-items:flex-start; gap:10px; width:100%; min-height:56px;
+    padding:9px 0; background:none; border:0; border-bottom:var(--edge);
+    text-align:left; font-family:inherit; color:var(--ink); cursor:pointer;
+  }
+  .ln:last-child{border-bottom:0}
+  .ln:hover .chk{border-color:var(--ink)}
+  .chk{
+    flex:none; width:22px; height:22px; margin-top:1px; border-radius:5px;
+    border:1.5px solid var(--ink-faint); color:transparent;
+    display:flex; align-items:center; justify-content:center;
+    transition:background-color var(--d-fast) var(--ease-out), border-color var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out);
+  }
+  .ln.on .chk{background:var(--ok); border-color:var(--ok); color:var(--ink-inverse)}
+  .ln.entregada{cursor:default; background:none}
+  .ln.entregada .chk{background:var(--ink); border-color:var(--ink); color:var(--ink-inverse)}
+  .ln.entregada .tag{margin-left:auto; align-self:center; font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); white-space:nowrap; padding-left:8px}
+  .ln .txt{display:flex; flex-direction:column; gap:1px; min-width:0}
+  .ln .d{font-size:17px; font-weight:600; line-height:1.25; display:flex; gap:7px}
+  .ln .d .q{color:var(--ink-soft); font-weight:700; font-variant-numeric:tabular-nums}
+  .ln .nota{font-size:17px; font-weight:700; line-height:1.3; display:flex; gap:6px}
+  .ln .nota .a{color:var(--ink-soft)}
+  .ln.on .d, .ln.on .d .q, .ln.on .nota, .ln.on .nota .a,
+  .ln.entregada .d, .ln.entregada .d .q, .ln.entregada .nota, .ln.entregada .nota .a{color:var(--ink-soft)}
+
+  .pie{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:2px; min-height:24px}
+  .estado{font-size:13px; font-weight:600; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .estado.ok{color:var(--ok)}
+  .kbd{
+    display:inline-flex; align-items:center; justify-content:center;
+    min-width:22px; height:22px; padding:0 5px; border-radius:5px;
+    border:1px solid var(--line-strong); color:var(--ink-soft); font-size:12px; font-weight:700;
+    font-variant-numeric:tabular-nums; line-height:1
+  }
+
+  .btn{
+    min-height:50px; width:100%; border:1px solid var(--ink-faint); border-radius:var(--r-pill);
+    background:var(--surface); color:var(--ink); font-family:inherit; font-size:16px; font-weight:600;
+    display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer;
+    transition:background-color var(--d-fast) var(--ease-out)
+  }
+  .btn:hover{background:var(--action-soft)}
+
+  .silencio{flex:1; display:none; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--ink-soft)}
+  .silencio b{font-size:34px; font-weight:700; letter-spacing:-.02em; color:var(--ink)}
+  .silencio span{font-size:17px}
+  .silencio.on{display:flex}
+
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important; animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><i></i>Cocina</div>
+    <div class="right">
+      <button class="net" id="net" type="button" title="Simular sin conexión"><i></i><span>En línea</span></button>
+      <span class="clock">19:48</span>
+    </div>
+  </div>
+
+  <div class="band" id="band">
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v6M8 12.6v.1"/><circle cx="8" cy="8" r="6.6"/></svg>
+    Sin conexión · la cola sigue en esta máquina y se avisa al sincronizar
+  </div>
+
+  <div class="cols" id="cols">
+    <section class="col" data-st="pendiente">
+      <div class="colhead"><span class="t"><b>Pendiente</b><span class="sub">nadie la empezó</span></span><span class="n" id="n-pendiente">0</span></div>
+      <div class="colbody" id="b-pendiente"></div>
+    </section>
+    <section class="col" data-st="preparando">
+      <div class="colhead"><span class="t"><b>Preparando</b><span class="sub">van saliendo de a uno</span></span><span class="n" id="n-preparando">0</span></div>
+      <div class="colbody" id="b-preparando"></div>
+    </section>
+    <section class="col" data-st="listo">
+      <div class="colhead"><span class="t"><b>Pase</b><span class="sub">los retira el mesero</span></span><span class="n" id="n-listo">0</span></div>
+      <div class="colbody" id="b-listo"></div>
+    </section>
+  </div>
+
+  <div class="silencio" id="silencio">
+    <b>No hay comandas</b>
+    <span>Las que lleguen del salón aparecen acá por hora de llegada.</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var ORDEN = ["pendiente", "preparando", "listo"];
+
+  var comandas = [
+    {id:"m4", ref:"Mesa 4", hora:"19:41", min:19, emp:true, lineas:[
+      {q:2, d:"Sopa de maní", n:"sin maní", est:1},
+      {q:1, d:"Picante mixto", est:0},
+      {q:1, d:"Coca 2 L", est:0}
+    ]},
+    {id:"l2", ref:"#L2", hora:"19:44", min:16, emp:false, lineas:[
+      {q:1, d:"Saice", est:0},
+      {q:1, d:"Fanta 2 L", est:0}
+    ]},
+    {id:"m8", ref:"Mesa 8", hora:"19:47", min:8, emp:false, lineas:[
+      {q:2, d:"Chicharrón de chancho", n:"bien cocido", est:0}
+    ]},
+    {id:"m1", ref:"Mesa 1", hora:"19:36", min:24, emp:true, lineas:[
+      {q:1, d:"Chancho a la cruz", est:1},
+      {q:2, d:"Sopa de maní", est:1}
+    ]},
+    {id:"l1", ref:"#L1", hora:"19:38", min:22, emp:true, lineas:[
+      {q:2, d:"Picante mixto", n:"sin ají", est:1},
+      {q:1, d:"Coca 2 L", est:0}
+    ]},
+    {id:"m3", ref:"Mesa 3", hora:"19:29", min:31, emp:true, lineas:[
+      {q:2, d:"Sopa de maní", est:0},
+      {q:1, d:"Saice", n:"el arroz aparte", est:2}
+    ]}
+  ];
+
+  var recien = null;
+
+  function hechos(c){ return c.lineas.filter(function(l){ return l.est >= 1; }).length; }
+  function entregados(c){ return c.lineas.filter(function(l){ return l.est === 2; }).length; }
+  function todoEntregado(c){ return entregados(c) === c.lineas.length; }
+
+  function estadoDe(c){
+    if(!c.emp) return "pendiente";
+    return hechos(c) === c.lineas.length ? "listo" : "preparando";
+  }
+
+  function vivas(){
+    return comandas.filter(function(c){ return !todoEntregado(c); });
+  }
+
+  function porColumna(st){
+    return vivas().filter(function(c){ return estadoDe(c) === st; })
+                  .sort(function(a, b){ return b.min - a.min; });
+  }
+
+  function activas(){
+    return porColumna("pendiente");
+  }
+
+  function lineaHTML(c, i){
+    var l = c.lineas[i];
+    var cuerpo =
+      '<span class="chk"><svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9.2 10 3.2"/></svg></span>' +
+      '<span class="txt">' +
+        '<span class="d"><span class="q">' + l.q + "×</span><span>" + l.d + "</span></span>" +
+        (l.n ? '<span class="nota"><span class="a">↳</span><span>' + l.n + "</span></span>" : "") +
+      "</span>";
+
+    if(l.est === 2){
+      return '<div class="ln entregada">' + cuerpo + '<span class="tag">entregado</span></div>';
+    }
+    return '<button class="ln' + (l.est === 1 ? " on" : "") + '" type="button" data-linea="' + c.id + ":" + i + '" aria-pressed="' + (l.est === 1) + '">' + cuerpo + "</button>";
+  }
+
+  function cardHTML(c, i, st){
+    var total = c.lineas.length, h = hechos(c), falta = total - h;
+    var atajo = (st !== "listo" && i < 2) ? (i + 1) : null;
+    var txt = h === 0 ? "Nadie empezó" : (falta === 0 ? "Todo salió" : "Falta " + falta + " de " + total);
+    var cls = (h > 0 && falta === 0) ? " ok" : "";
+
+    var accion = c.emp ? "" : '<button class="btn" type="button" data-empezar="' + c.id + '">Empezar' +
+      (atajo ? '<span class="kbd">' + atajo + "</span>" : "") + "</button>";
+
+    return '<article class="com' + (recien === c.id ? " enter" : "") + '" data-id="' + c.id + '">' +
+             '<div class="hd">' +
+               '<span class="ref">' + c.ref + "</span>" +
+               '<span class="hora">' + c.hora + "</span>" +
+               '<span class="min">' + c.min + " <small>min</small></span>" +
+             "</div>" +
+             '<div class="lineas">' + c.lineas.map(function(_, k){ return lineaHTML(c, k); }).join("") + "</div>" +
+             accion +
+             (c.emp ? '<div class="pie"><span class="estado' + cls + '">' + txt + "</span></div>" : "") +
+           "</article>";
+  }
+
+  function pintar(){
+    ORDEN.forEach(function(st){
+      var lista = porColumna(st);
+      document.getElementById("n-" + st).textContent = lista.length;
+      document.getElementById("n-listo").classList.toggle("verde", st === "listo" && lista.length > 0);
+      document.getElementById("b-" + st).innerHTML = lista.length
+        ? lista.map(function(c, i){ return cardHTML(c, i, st); }).join("")
+        : '<div class="vacio">' + (st === "listo" ? "Nada en el pase" : "Sin comandas") + "</div>";
+    });
+    var total = comandas.length;
+    document.getElementById("cols").style.display = total ? "grid" : "none";
+    document.getElementById("silencio").classList.toggle("on", !vivas().length);
+    recien = null;
+  }
+
+  function buscar(id){ return comandas.filter(function(c){ return c.id === id; })[0]; }
+
+  function tildar(id, i){
+    var c = buscar(id);
+    if(!c) return;
+    var l = c.lineas[i];
+    if(l.est === 2) return;              /* ya salió: la cocina no lo puede reabrir */
+    c.emp = true;
+    l.est = l.est === 1 ? 0 : 1;
+    recien = null;
+    pintar();
+  }
+
+  function empezar(id){
+    var c = buscar(id);
+    if(!c) return;
+    c.emp = true;
+    recien = c.id;
+    pintar();
+  }
+
+  function siguienteSinTildar(c){
+    for(var i = 0; i < c.lineas.length; i++) if(c.lineas[i].est === 0) return i;
+    return -1;
+  }
+
+  function mover(id, destino){
+    var c = buscar(id);
+    if(!c || estadoDe(c) === destino) return;
+    if(destino === "pendiente"){
+      if(entregados(c)) return;          /* si algo ya llegó a la mesa, no se puede deshacer */
+      c.emp = false;
+      c.lineas.forEach(function(l){ if(l.est === 1) l.est = 0; });
+    }else if(destino === "listo"){
+      c.emp = true;
+      c.lineas.forEach(function(l){ if(l.est === 0) l.est = 1; });
+    }else{
+      c.emp = true;
+      for(var i = c.lineas.length - 1; i >= 0; i--){
+        if(c.lineas[i].est === 1){ c.lineas[i].est = 0; break; }
+      }
+    }
+    recien = null;
+    pintar();
+  }
+
+  /* ---------- clics ---------- */
+  document.addEventListener("click", function(ev){
+    var ln = ev.target.closest("[data-linea]");
+    if(ln){
+      var p = ln.getAttribute("data-linea").split(":");
+      tildar(p[0], +p[1]);
+      return;
+    }
+    var em = ev.target.closest("[data-empezar]");
+    if(em) empezar(em.getAttribute("data-empezar"));
+  });
+
+  /* ---------- teclado: 1 y 2 toman la primera y la segunda comanda pendiente ---------- */
+  document.addEventListener("keydown", function(ev){
+    if(ev.key !== "1" && ev.key !== "2") return;
+    if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    var c = porColumna("pendiente")[+ev.key - 1];
+    if(c) empezar(c.id);
+  });
+
+  /* ---------- arrastrar tarjetas entre columnas ---------- */
+  var arr = null;
+
+  document.addEventListener("pointerdown", function(ev){
+    if(ev.button !== 0) return;
+    var card = ev.target.closest(".com");
+    if(!card || ev.target.closest(".ln") || ev.target.closest(".btn")) return;
+    var r = card.getBoundingClientRect();
+    arr = {
+      id: card.getAttribute("data-id"), el: card, ghost: null, activo: false,
+      sx: ev.clientX, sy: ev.clientY, ox: ev.clientX - r.left, oy: ev.clientY - r.top,
+      w: r.width
+    };
+  }, true);
+
+  function columnaEn(x, y){
+    var cols = document.querySelectorAll(".col");
+    for(var k = 0; k < cols.length; k++){
+      var r = cols[k].getBoundingClientRect();
+      if(x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) return cols[k];
+    }
+    return null;
+  }
+
+  function marcarDestino(col){
+    var cols = document.querySelectorAll(".col");
+    for(var k = 0; k < cols.length; k++) cols[k].classList.toggle("drop", cols[k] === col);
+  }
+
+  document.addEventListener("pointermove", function(ev){
+    if(!arr) return;
+    if(!arr.activo){
+      if(Math.abs(ev.clientX - arr.sx) < 5 && Math.abs(ev.clientY - arr.sy) < 5) return;
+      arr.activo = true;
+      document.body.classList.add("arrastrando");
+      var g = arr.el.cloneNode(true);
+      g.classList.remove("enter");
+      g.classList.add("ghost");
+      g.style.width = arr.w + "px";
+      document.body.appendChild(g);
+      arr.ghost = g;
+      arr.el.classList.add("dragging");
+    }
+    arr.ghost.style.left = (ev.clientX - arr.ox) + "px";
+    arr.ghost.style.top = (ev.clientY - arr.oy) + "px";
+    arr.cx = ev.clientX;
+    arr.cy = ev.clientY;
+    marcarDestino(columnaEn(ev.clientX, ev.clientY));
+  }, true);
+
+  function soltar(){
+    if(!arr) return;
+    var a = arr;
+    arr = null;
+    document.body.classList.remove("arrastrando");
+    marcarDestino(null);
+    if(a.ghost){
+      var col = columnaEn(a.cx, a.cy);
+      a.ghost.remove();
+      if(col) mover(a.id, col.getAttribute("data-st"));
+      else a.el.classList.remove("dragging");
+    }
+  }
+
+  document.addEventListener("pointerup", soltar, true);
+  document.addEventListener("pointercancel", soltar, true);
+
+  document.getElementById("net").addEventListener("click", function(){
+    var off = this.classList.toggle("off");
+    this.querySelector("span").textContent = off ? "Sin conexión" : "En línea";
+    document.getElementById("band").classList.toggle("on", off);
+  });
+
+  pintar();
+})();
+</script>
+</body>
+</html>

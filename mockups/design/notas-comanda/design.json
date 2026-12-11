@@ -1,0 +1,14 @@
+{
+  "title": "Notas de comanda",
+  "brief": "Reemplazar el chip genérico de notas por un lenguaje propio: la nota es una instrucción de preparación atada a su línea, no un estado de recurso",
+  "feature": "odd/tasks/prd-restaurante-v2.md",
+  "artboards": [
+    {
+      "file": "01-tres-direcciones.html",
+      "title": "Tres direcciones: anotación, reescritura y banda",
+      "tradeoff": "Compara las tres sobre la misma comanda y el mismo selector; todavía no define la regla final en el sistema",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

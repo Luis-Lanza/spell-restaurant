@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Salón — restaurante de comida tradicional</title>
+<style>
+  :root{
+    /* Base y superficies */
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    /* Tinta */
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    /* Identidad */
+    --clay:#3C5F3A; --clay-deep:#2A4529; --maize:#D9A03C;
+    /* Acción */
+    --action:#1A1613; --action-hover:#2B241E; --action-pressed:#000; --action-soft:#EDE8DF;
+    /* Estado */
+    --ok:#2E6B45; --ok-soft:#E4EFE6; --warn:#8A5A0B; --warn-soft:#FBEED2;
+    --danger:#A3261F; --danger-soft:#F9E3E0; --info:#2C5C7E; --info-soft:#E3EDF3;
+    /* Espaciado */
+    --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px; --sp-16:64px;
+    /* Radios */
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    /* Elevación */
+    --edge:1px solid var(--line);
+    --lift:0 1px 0 rgba(26,22,19,.04), 0 8px 24px -16px rgba(26,22,19,.20);
+    /* Movimiento */
+    --d-fast:120ms; --d-base:200ms; --d-slow:320ms;
+    --ease-out:cubic-bezier(.38,.49,0,1); --ease-snap:cubic-bezier(.26,1,0,1);
+    /* Tipografía */
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font); font-size:17px; line-height:1.45;
+    min-width:1440px;
+  }
+  .wrap{max-width:1312px; margin:0 auto; padding:var(--sp-16) var(--sp-16) 96px}
+  /* ---------- cabecera ---------- */
+  .masthead{display:grid; grid-template-columns:1fr 380px; gap:var(--sp-12); align-items:end; padding-bottom:var(--sp-8)}
+  .eyebrow{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--clay); margin:0 0 var(--sp-3)}
+  h1{
+    margin:0; font-size:56px; line-height:.95; letter-spacing:-.02em; font-weight:700;
+    font-variant-numeric:tabular-nums;
+  }
+  .lede{color:var(--ink-soft); margin:var(--sp-4) 0 0; max-width:56ch; font-size:18px}
+  .masthead aside{border-left:2px solid var(--clay); padding-left:var(--sp-4); color:var(--ink-soft); font-size:15px}
+  .masthead aside strong{display:block; color:var(--ink); font-size:15px; margin-bottom:var(--sp-1)}
+  /* ---------- secciones ---------- */
+  section{padding:var(--sp-12) 0; border-top:var(--edge)}
+  section > header{margin-bottom:var(--sp-8)}
+  .sect-label{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint)}
+  .sect-title{margin:var(--sp-1) 0 0; font-size:28px; line-height:1.1; font-weight:600; letter-spacing:-.01em}
+  .sect-note{margin:var(--sp-2) 0 0; color:var(--ink-soft); max-width:70ch}
+  h3{font-size:22px; line-height:1.2; font-weight:600; margin:0 0 var(--sp-4); letter-spacing:-.01em}
+  h4{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); margin:0 0 var(--sp-3)}
+  /* ---------- registros ---------- */
+  .registers{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6)}
+  .register{border:var(--edge); border-radius:var(--r-lg); padding:var(--sp-6); background:var(--surface)}
+  .register dt{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); margin-top:var(--sp-4)}
+  .register dt:first-of-type{margin-top:0}
+  .register dd{margin:var(--sp-1) 0 0; font-size:17px}
+  .demo-marca{padding:var(--sp-6) 0 var(--sp-4)}
+  .demo-marca .word{font-size:44px; line-height:.95; letter-spacing:-.02em; font-weight:700; color:var(--clay)}
+  .demo-marca p{margin:var(--sp-3) 0 0; color:var(--ink-soft); max-width:34ch}
+  /* ---------- paleta ---------- */
+  .palette{display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-4)}
+  .swatch{border:var(--edge); border-radius:var(--r-lg); overflow:hidden; background:var(--surface)}
+  .swatch .chip{height:96px; display:flex; align-items:flex-end; padding:var(--sp-3)}
+  .swatch .chip span{font-size:13px; font-weight:600; font-variant-numeric:tabular-nums}
+  .swatch .meta{padding:var(--sp-3) var(--sp-4) var(--sp-4)}
+  .swatch code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; color:var(--ink)}
+  .swatch .use{font-size:15px; color:var(--ink-soft); margin-top:var(--sp-1)}
+  .alts{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4); margin-top:var(--sp-6)}
+  .alt{border:var(--edge); border-radius:var(--r-md); padding:var(--sp-4); background:var(--surface)}
+  .alt .strip{display:flex; gap:var(--sp-2); margin-bottom:var(--sp-3)}
+  .alt .strip i{width:44px; height:44px; border-radius:var(--r-sm); display:block}
+  .alt b{display:block; font-size:17px}
+  .alt span{font-size:15px; color:var(--ink-soft)}
+  /* ---------- tipografía ---------- */
+  .type-rows{border:var(--edge); border-radius:var(--r-lg); background:var(--surface); overflow:hidden}
+  .type-row{display:grid; grid-template-columns:140px 1fr 220px; gap:var(--sp-4); align-items:baseline; padding:var(--sp-4) var(--sp-6); border-bottom:var(--edge)}
+  .type-row:last-child{border-bottom:0}
+  .type-row .name{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint)}
+  .type-row .spec{font-variant-numeric:tabular-nums; font-size:13px; color:var(--ink-soft); text-align:right}
+  .t-display{font-size:56px; line-height:.95; letter-spacing:-.02em; font-weight:700}
+  .t-title-1{font-size:28px; line-height:1.1; font-weight:600; letter-spacing:-.01em}
+  .t-title-2{font-size:22px; line-height:1.2; font-weight:600}
+  .t-body{font-size:17px; line-height:1.45}
+  .t-body-strong{font-size:17px; line-height:1.45; font-weight:600}
+  .t-body-sm{font-size:15px; line-height:1.4; color:var(--ink-soft)}
+  .t-label{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase}
+  /* ---------- escala espacial y radios ---------- */
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-6)}
+  .scale{border:var(--edge); border-radius:var(--r-lg); background:var(--surface); padding:var(--sp-6)}
+  .scale-row{display:flex; align-items:center; gap:var(--sp-4); padding:var(--sp-2) 0}
+  .scale-row .bar{height:16px; background:var(--clay); border-radius:2px; opacity:.85}
+  .scale-row .lbl{font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums; min-width:96px}
+  .radii{display:flex; gap:var(--sp-4); flex-wrap:wrap}
+  .radius-box{width:96px; height:96px; background:var(--action-soft); border:var(--edge); display:flex; align-items:flex-end; justify-content:center; padding-bottom:var(--sp-2); font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  /* ---------- movimiento ---------- */
+  .motion-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4)}
+  .motion-card{border:var(--edge); border-radius:var(--r-lg); background:var(--surface); padding:var(--sp-6); min-height:300px; display:flex; flex-direction:column}
+  .motion-card p{color:var(--ink-soft); font-size:15px; margin:var(--sp-2) 0 var(--sp-4)}
+  .stage{flex:1; position:relative; border-radius:var(--r-md); background:var(--surface-sunken); overflow:hidden; min-height:160px; display:flex; align-items:center; justify-content:center}
+  .stage-actions{display:flex; justify-content:flex-end; padding-top:var(--sp-3)}
+  /* hoja */
+  .sheet{position:absolute; inset:0; background:var(--surface); border-radius:var(--r-md); padding:var(--sp-4); transform:translateY(100%); transition:transform var(--d-base) var(--ease-out); display:flex; flex-direction:column; gap:var(--sp-2); box-shadow:var(--lift)}
+  .sheet.open{transform:translateY(0)}
+  /* cola de cocina: etiquetas arriba, tarjeta que avanza un casillero */
+  .queue{width:100%; padding:var(--sp-3)}
+  .qhead{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:6px}
+  .qhead span{font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-faint); text-align:center; white-space:nowrap}
+  .track{position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+  .slot{min-height:112px; border:1px dashed var(--line-strong); border-radius:var(--r-sm); background:rgba(255,255,255,.55)}
+  .qcard{position:absolute; top:0; bottom:0; left:0; width:calc((100% - 12px) / 3);
+    transform:translateX(calc(var(--i,0) * (100% + 6px)));
+    transition:transform var(--d-base) var(--ease-out), border-color var(--d-base) ease 40ms, color var(--d-base) ease 40ms, background var(--d-base) ease 40ms;
+    border:1.5px solid var(--line-strong); background:var(--surface); border-radius:var(--r-sm);
+    padding:8px; display:flex; flex-direction:column; gap:2px; overflow:hidden}
+  .qcard b{font-size:15px; font-weight:600}
+  .qcard span{font-size:11px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .qcard.ok{border-color:var(--ok); background:var(--ok-soft); color:var(--ok)}
+  .qcard.ok span{color:var(--ok)}
+  /* pulso */
+  .pulse-badge{display:inline-block; background:none; color:var(--warn); border:1.5px solid currentColor; border-radius:2px; padding:3px 8px; font-weight:700; font-size:13px; letter-spacing:.1em; text-transform:uppercase}
+  .pulse-badge.run{animation:pulse 600ms var(--ease-snap) 1}
+  @keyframes pulse{0%{transform:scale(1)}35%{transform:scale(1.14)}100%{transform:scale(1)}}
+  /* ---------- botones ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-2);
+    min-height:56px; padding:0 var(--sp-6); border-radius:var(--r-pill);
+    font-family:inherit; font-size:17px; font-weight:600; border:1px solid transparent;
+    cursor:pointer; transition:background var(--d-fast) var(--ease-out), color var(--d-fast) var(--ease-out), transform var(--d-fast) var(--ease-out);
+    background:var(--action); color:var(--ink-inverse);
+  }
+  .btn:hover{background:var(--action-hover)}
+  .btn:active{background:var(--action-pressed); transform:scale(.985)}
+  .btn.secondary{background:var(--action-soft); color:var(--ink); border-color:var(--line-strong)}
+  .btn.secondary:hover{background:#E4DED3}
+  .btn.destructive{background:var(--danger-soft); color:var(--danger); border-color:rgba(163,38,31,.25)}
+  .btn.sm{min-height:44px; font-size:15px; padding:0 var(--sp-4)}
+  :focus-visible{outline:3px solid var(--clay); outline-offset:2px}
+  /* ---------- componentes ---------- */
+  .comp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4)}
+  .panel{border:var(--edge); border-radius:var(--r-lg); background:var(--surface); padding:var(--sp-6)}
+  .panel > h4{margin-bottom:var(--sp-4)}
+  /* mesa */
+  .mesas{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-3)}
+  .mesa{border:var(--edge); border-radius:var(--r-md); padding:var(--sp-3); background:var(--surface); min-height:96px; display:flex; flex-direction:column; gap:var(--sp-1)}
+  .mesa .top{display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-2); flex-wrap:wrap}
+  .mesa .n{font-size:15px; font-weight:600}
+  .mesa .st{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft)}
+  .mesa .monto{font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; margin-top:auto}
+  .mesa .hint{font-size:13px; color:var(--ink-soft)}
+  .mesa.libre .st{color:var(--ok)}
+  .mesa.ocupada{border-color:var(--ink); border-width:2px}
+  .mesa.cobrar{background:var(--ink); color:var(--ink-inverse); border-color:var(--ink)}
+  .mesa.cobrar .st,.mesa.cobrar .hint{color:rgba(255,253,248,.72)}
+  /* .badge retirado: reemplazado por .stamp (ver "Sello de estado") */
+  /* sello de estado: sin fondo, esquina viva, mayúsculas espaciadas */
+  .stamp{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+    border:1.5px solid currentColor; border-radius:2px; padding:2px 6px; line-height:1.3; white-space:nowrap}
+  .stamp.warn{color:var(--warn)}
+  .stamp.danger{color:var(--danger)}
+  .stamp.info{color:var(--info)}
+  .stamp.ok{color:var(--ok)}
+  .stamp.rot{transform:rotate(-3deg)}
+  .stamp .n{font-size:15px; letter-spacing:0; margin-left:5px; vertical-align:-1px}
+  .insumo.rep{border-left:4px solid var(--danger); padding-left:var(--sp-3)}
+  /* selector de notas: casillas, nunca píldoras */
+  .opt-row{display:flex; align-items:center; gap:var(--sp-3); min-height:56px; border-bottom:var(--edge); font-size:17px}
+  .opt-row:last-child{border-bottom:0}
+  .opt-row .box{width:22px; height:22px; border-radius:4px; border:2px solid var(--line-strong); flex:none; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--ink-inverse)}
+  .opt-row.on{font-weight:600}
+  .opt-row.on .box{background:var(--ink); border-color:var(--ink)}
+  .opt-row.crit{background:var(--danger-soft); margin:0 -24px; padding:0 24px}
+  .opt-row.crit .box{background:var(--danger); border-color:var(--danger)}
+  /* nivel: solo donde hay una magnitud honesta */
+  .nivel-wrap{display:flex; align-items:center; gap:var(--sp-3)}
+  .nivel{width:64px; height:6px; border-radius:3px; background:var(--surface-sunken); overflow:hidden; position:relative; flex:none}
+  .nivel i{display:block; height:100%; border-radius:3px; background:var(--ok)}
+  .nivel.low i{background:var(--warn)}
+  .nivel .tick{position:absolute; top:-3px; bottom:-3px; width:2px; background:var(--line-strong)}
+  .nivel-n{font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; min-width:26px; text-align:right}
+  .nivel-n.low{color:var(--warn)}
+  /* plato */
+  .dish{display:flex; align-items:center; gap:var(--sp-3); padding:var(--sp-3); border-bottom:var(--edge)}
+  .dish:last-child{border-bottom:0}
+  .dish .info{flex:1; min-width:0}
+  .dish .nm{font-size:17px; font-weight:600}
+  .dish .pr{font-size:15px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .dish.agotado{opacity:.62}
+  /* stepper */
+  .stepper{display:inline-flex; align-items:center; gap:var(--sp-2)}
+  .stepper button{width:56px; height:56px; border-radius:var(--r-pill); border:var(--edge); background:var(--surface); font-size:22px; font-weight:600; cursor:pointer; color:var(--ink); transition:background var(--d-fast) var(--ease-out)}
+  .stepper button:hover{background:var(--action-soft)}
+  .stepper .qty{font-size:22px; font-weight:600; font-variant-numeric:tabular-nums; min-width:32px; text-align:center}
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:var(--sp-2)}
+  .chip{min-height:44px; display:inline-flex; align-items:center; padding:0 var(--sp-4); border-radius:var(--r-pill); border:1px solid var(--line-strong); background:var(--surface); font-size:15px; cursor:pointer; font-family:inherit; color:var(--ink); transition:all var(--d-fast) var(--ease-out)}
+  .chip[aria-pressed="true"]{background:var(--action-soft); border-color:var(--ink); font-weight:600}
+  /* comanda cocina */
+  .kticket{border:var(--edge); border-radius:var(--r-md); padding:var(--sp-4); background:var(--surface); box-shadow:var(--lift)}
+  .kticket .head{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:var(--sp-2)}
+  .kticket .mesa-n{font-size:22px; font-weight:600}
+  .kticket .hora{font-size:15px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  .kticket ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--sp-2)}
+  .kticket li{font-size:17px; position:relative}
+  /* nota de comanda: cuelga de su línea, con riel de severidad */
+  .kticket li.noted{padding-left:12px; border-left:2px solid var(--ink-faint); margin-left:-14px}
+  .kticket li.noted.crit{border-left-color:var(--danger)}
+  .kticket li .anot{display:block; margin-top:3px; padding-left:18px; position:relative; font-size:15px; font-weight:600; color:var(--ink)}
+  .kticket li .anot::before{content:"↳"; position:absolute; left:0; top:-1px; color:var(--ink-faint); font-weight:400}
+  .kticket li.crit .anot{color:var(--danger)}
+  .kticket li .alerg{font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--danger); border:1.5px solid currentColor; border-radius:2px; padding:1px 5px; margin-left:6px; vertical-align:1px}
+  /* insumo */
+  .insumo{display:grid; grid-template-columns:1fr auto auto; gap:var(--sp-3); align-items:center; padding:var(--sp-3); border-bottom:var(--edge)}
+  .insumo:last-child{border-bottom:0}
+  .insumo.bajo{border-left:4px solid var(--warn); padding-left:var(--sp-3)}
+  .insumo .n{font-weight:600}
+  .insumo .q{font-size:15px; color:var(--ink-soft); font-variant-numeric:tabular-nums}
+  /* cierre */
+  .cierre{display:flex; flex-direction:column; gap:var(--sp-3)}
+  .cierre-row{display:flex; justify-content:space-between; align-items:baseline; font-size:17px}
+  .cierre-row span{color:var(--ink-soft)}
+  .cierre-row b{font-variant-numeric:tabular-nums; font-weight:600}
+  .cierre-diff{border-top:var(--edge); padding-top:var(--sp-3); margin-top:var(--sp-1); display:flex; justify-content:space-between; align-items:baseline}
+  .cierre-diff span{font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--warn)}
+  .cierre-diff b{font-size:44px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--warn); letter-spacing:-.02em}
+  /* pin */
+  .pin{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-2); max-width:300px}
+  .pin button{height:64px; border-radius:var(--r-md); border:var(--edge); background:var(--surface); font-size:22px; font-weight:600; cursor:pointer; font-family:inherit; color:var(--ink); transition:background var(--d-fast) var(--ease-out)}
+  .pin button:hover{background:var(--action-soft)}
+  /* teclas de acción: color solo en el borde y en el ícono, nunca de relleno */
+  .pin button.act{display:inline-flex; align-items:center; justify-content:center; padding:0}
+  .pin button.act svg{width:26px; height:26px; flex:none}
+  .pin button.act-del{color:var(--danger); border-color:var(--danger)}
+  .pin button.act-ok{color:var(--ok); border-color:var(--ok)}
+  .pin button.act-del:hover, .pin button.act-ok:hover{background:var(--surface-sunken)}
+  .pin-dots{display:flex; gap:var(--sp-2); margin-bottom:var(--sp-4)}
+  .pin-dots i{width:14px; height:14px; border-radius:50%; border:2px solid var(--ink); display:block}
+  .pin-dots i.on{background:var(--ink)}
+  /* banner */
+  .banner{display:flex; align-items:center; gap:var(--sp-2); height:40px; padding:0 var(--sp-4); border-radius:var(--r-sm); background:var(--info-soft); color:var(--info); font-size:15px; font-weight:600}
+  /* do / dont */
+  .rules{display:grid; grid-template-columns:1fr 1fr; gap:var(--sp-4)}
+  .rule{border:var(--edge); border-radius:var(--r-lg); padding:var(--sp-6); background:var(--surface)}
+  .rule h4{display:flex; align-items:center; gap:var(--sp-2)}
+  .rule ul{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:var(--sp-2)}
+  .rule.no h4{color:var(--danger)}
+  .rule.yes h4{color:var(--ok)}
+  footer{border-top:var(--edge); padding-top:var(--sp-6); color:var(--ink-soft); font-size:15px; display:flex; justify-content:space-between; gap:var(--sp-6)}
+  .swatch .chip.on-dark span{color:var(--ink-inverse)}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <div>
+      <p class="eyebrow">Sistema de diseño · v1</p>
+      <h1>Sistema Salón</h1>
+      <p class="lede">Operación de un restaurante de comida tradicional en Tarija / Yacuiba. Tres roles, una laptop, un celular por mesero y una sola regla: que no falle a las 13:30.</p>
+    </div>
+    <aside>
+      <strong>Herencia declarada</strong>
+      Estructura, escala tipográfica y movimiento adaptados de una referencia externa. Paleta propia, re-tiñable en tres direcciones.
+    </aside>
+  </header>
+
+  <section aria-labelledby="reg">
+    <header>
+      <p class="sect-label">01 · Registros</p>
+      <h2 class="sect-title" id="reg">El sistema tiene dos velocidades</h2>
+      <p class="sect-note">Mezclarlas es el error que arruina este tipo de producto. El mismo sistema sirve para presentar y para trabajar, pero no con las mismas reglas de movimiento ni de color.</p>
+    </header>
+    <div class="registers">
+      <article class="register">
+        <h3>Registro Marca</h3>
+        <div class="demo-marca">
+          <div class="word">Chaqueño</div>
+          <p>Portada, presentación, login. Acá el display apretado, el clay y el movimiento largo trabajan a favor.</p>
+        </div>
+        <dl>
+          <dt>Tipografía</dt><dd>Display 56 / 0.95</dd>
+          <dt>Color</dt><dd>Clay y maize libres</dd>
+          <dt>Movimiento</dt><dd>Hasta 320 ms y elemento compartido</dd>
+        </dl>
+      </article>
+      <article class="register">
+        <h3>Registro Operación</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:var(--sp-3);padding:var(--sp-6) 0 var(--sp-4)">
+          <button class="btn">Enviar comanda</button>
+          <button class="btn secondary">Para llevar</button>
+        </div>
+        <dl>
+          <dt>Tipografía</dt><dd>Cuerpo 17, etiquetas 13, nunca menos</dd>
+          <dt>Color</dt><dd>Tinta, superficies y roles de estado</dd>
+          <dt>Movimiento</dt><dd>120–200 ms, tres movimientos, ninguno en loop</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="color">
+    <header>
+      <p class="sect-label">02 · Color</p>
+      <h2 class="sect-title" id="color">La identidad no acciona</h2>
+      <p class="sect-note">La acción primaria es tinta, no clay. Así el color de marca nunca compite con un estado ni con un rojo de error. Cada rol de estado lleva siempre palabra e ícono: el color es el tercer canal.</p>
+    </header>
+
+    <h4>Base, superficies y tinta</h4>
+    <div class="palette" style="margin-bottom:var(--sp-6)">
+      <div class="swatch"><div class="chip" style="background:var(--paper)"><span style="color:var(--ink)">Fondo</span></div><div class="meta"><code>--paper #F6F3ED</code><p class="use">Fondo de pantalla, papel cálido</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface);border-bottom:var(--edge)"><span style="color:var(--ink)">Tarjeta</span></div><div class="meta"><code>--surface #FFFFFF</code><p class="use">Tarjetas y hojas</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--surface-sunken)"><span style="color:var(--ink-soft)">Hundido</span></div><div class="meta"><code>--surface-sunken</code><p class="use">Filas alternadas, inputs</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--ink)" data-dark><span style="color:var(--ink-inverse)">Tinta</span></div><div class="meta"><code>--ink #1A1613</code><p class="use">Texto principal y acción</p></div></div>
+    </div>
+
+    <h4>Identidad y acción</h4>
+    <div class="palette" style="margin-bottom:var(--sp-6)">
+      <div class="swatch"><div class="chip" style="background:var(--clay)"><span style="color:var(--ink-inverse)">Valle</span></div><div class="meta"><code>--clay #3C5F3A</code><p class="use">Identidad, acentos de sección</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--clay-deep)"><span style="color:var(--ink-inverse)">Valle hondo</span></div><div class="meta"><code>--clay-deep #2A4529</code><p class="use">Presionado de identidad</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--maize)"><span style="color:var(--ink)">Maíz</span></div><div class="meta"><code>--maize #D9A03C</code><p class="use">Acento, solo en marca</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--action-soft)"><span style="color:var(--ink)">Acción suave</span></div><div class="meta"><code>--action-soft</code><p class="use">Acción secundaria</p></div></div>
+    </div>
+
+    <h4>Estado operativo</h4>
+    <div class="palette">
+      <div class="swatch"><div class="chip" style="background:var(--ok-soft);border-bottom:1px solid var(--ok)"><span style="color:var(--ok)">Libre</span></div><div class="meta"><code>--ok #2E6B45</code><p class="use">Mesa libre, entregado</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--warn-soft);border-bottom:1px solid var(--warn)"><span style="color:var(--warn)">Quedan 4</span></div><div class="meta"><code>--warn #8A5A0B</code><p class="use">Pocas porciones, diferencia</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--danger-soft);border-bottom:1px solid var(--danger)"><span style="color:var(--danger)">Agotado</span></div><div class="meta"><code>--danger #A3261F</code><p class="use">Agotado, anulado, descuadre</p></div></div>
+      <div class="swatch"><div class="chip" style="background:var(--info-soft);border-bottom:1px solid var(--info)"><span style="color:var(--info)">Sin conexión</span></div><div class="meta"><code>--info #2C5C7E</code><p class="use">Red, sincronización</p></div></div>
+    </div>
+
+    <h4 style="margin-top:var(--sp-8)">Tres direcciones de identidad: se cambian solo tres tokens</h4>
+    <div class="alts">
+      <div class="alt"><div class="strip"><i style="background:#A8412A"></i><i style="background:#7E2F1D"></i><i style="background:#D9A03C"></i></div><b>Barro</b><span>Comida de olla, horno de barro.</span></div>
+      <div class="alt"><div class="strip"><i style="background:#7B2B3E"></i><i style="background:#5A1E2C"></i><i style="background:#C98A4B"></i></div><b>Vino de altura</b><span>Vinos de Tarija, algo más formal.</span></div>
+      <div class="alt" style="border-color:var(--clay);border-width:2px"><div class="strip"><i style="background:#3C5F3A"></i><i style="background:#2A4529"></i><i style="background:#D9A03C"></i></div><b>Verde valle · elegida</b><span>Cerro, mercado, fresco.</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="type">
+    <header>
+      <p class="sect-label">03 · Tipografía</p>
+      <h2 class="sect-title" id="type">Escala corta, interlineado apretado arriba</h2>
+      <p class="sect-note">Siete pasos. El apretado vive en el display y en los títulos; el cuerpo respira. Este tablero usa la pila del sistema porque no puede depender de fuentes remotas: en implementación entran DM Sans y Bricolage Grotesque.</p>
+    </header>
+    <div class="type-rows">
+      <div class="type-row"><span class="name">display</span><span class="t-display">Chancho a la cruz</span><span class="spec">56 / 0.95 · 700 · −0.02em</span></div>
+      <div class="type-row"><span class="name">title-1</span><span class="t-title-1">Comandas en cocina</span><span class="spec">28 / 1.1 · 600</span></div>
+      <div class="type-row"><span class="name">title-2</span><span class="t-title-2">Mesa 4 · Picante mixto</span><span class="spec">22 / 1.2 · 600</span></div>
+      <div class="type-row"><span class="name">body</span><span class="t-body">Sin ají, poco maní. Tres porciones de chancho salen a las 13:20.</span><span class="spec">17 / 1.45 · 400</span></div>
+      <div class="type-row"><span class="name">body-strong</span><span class="t-body-strong">Total Bs 145</span><span class="spec">17 / 1.45 · 600 · tabular</span></div>
+      <div class="type-row"><span class="name">body-sm</span><span class="t-body-sm">Enviada 13:12 · Mesa 4 · 3 ítems</span><span class="spec">15 / 1.4 · 400</span></div>
+      <div class="type-row"><span class="name">label</span><span class="t-label">Por cobrar</span><span class="spec">13 / 1.2 · 600 · +0.04em</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="space">
+    <header>
+      <p class="sect-label">04 · Espacio y forma</p>
+      <h2 class="sect-title" id="space">Grilla de 8, con medio paso de 4</h2>
+    </header>
+    <div class="two-col">
+      <div class="scale">
+        <h4>Espaciado</h4>
+        <div class="scale-row"><span class="lbl">--sp-1 · 4</span><i class="bar" style="width:4px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-2 · 8</span><i class="bar" style="width:8px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-3 · 12</span><i class="bar" style="width:12px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-4 · 16</span><i class="bar" style="width:16px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-6 · 24</span><i class="bar" style="width:24px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-8 · 32</span><i class="bar" style="width:32px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-12 · 48</span><i class="bar" style="width:48px"></i></div>
+        <div class="scale-row"><span class="lbl">--sp-16 · 64</span><i class="bar" style="width:64px"></i></div>
+      </div>
+      <div class="scale">
+        <h4>Radios y elevación</h4>
+        <div class="radii">
+          <div class="radius-box" style="border-radius:12px">12</div>
+          <div class="radius-box" style="border-radius:16px">16</div>
+          <div class="radius-box" style="border-radius:24px">24</div>
+          <div class="radius-box" style="border-radius:999px">pill</div>
+        </div>
+        <p class="t-body-sm" style="margin-top:var(--sp-6)">Una tarjeta se separa con borde de 1 px, no con sombra. Solo las hojas y los avisos flotantes llevan <code>--lift</code>, porque tapan trabajo en curso.</p>
+        <div style="margin-top:var(--sp-6);display:flex;gap:var(--sp-4)">
+          <div style="flex:1;border:var(--edge);border-radius:var(--r-md);padding:var(--sp-4);background:var(--surface);font-size:15px;color:var(--ink-soft)">Borde</div>
+          <div style="flex:1;border-radius:var(--r-md);padding:var(--sp-4);background:var(--surface);box-shadow:var(--lift);font-size:15px;color:var(--ink-soft)">Hoja</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="motion">
+    <header>
+      <p class="sect-label">05 · Movimiento</p>
+      <h2 class="sect-title" id="motion">Tres movimientos y ninguno más</h2>
+      <p class="sect-note">La referencia anima ventanas que se abren. Acá el trabajo es una cola, así que la física cambia: hojas que suben, tarjetas que avanzan una columna y un aviso que late una sola vez. Tocá cada demo.</p>
+    </header>
+    <div class="motion-grid">
+      <article class="motion-card">
+        <h3>La hoja sube</h3>
+        <p>200 ms, ease-out. Único movimiento a pantalla completa.</p>
+        <div class="stage">
+          <div class="sheet" id="sheet">
+            <strong style="font-size:17px">Mesa 4 · comanda</strong>
+            <span class="t-body-sm">Chancho a la cruz ×2</span>
+            <span class="t-body-sm">Picante mixto ×1</span>
+            <span style="align-self:flex-start; background:var(--action); color:var(--ink-inverse); border-radius:var(--r-pill); padding:8px 16px; font-size:15px; font-weight:600">Enviar comanda</span>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button class="btn secondary sm" onclick="document.getElementById('sheet').classList.toggle('open')">Abrir / cerrar comanda</button>
+        </div>
+      </article>
+      <article class="motion-card">
+        <h3>La tarjeta avanza</h3>
+        <p>Demostración de un solo movimiento, no una pantalla. Cambia de columna en 200 ms y el color llega 40 ms después.</p>
+        <div class="stage" style="align-items:stretch">
+          <div class="queue">
+            <div class="qhead"><span>Pendiente</span><span>Preparando</span><span>Listo</span></div>
+            <div class="track">
+              <i class="slot"></i><i class="slot"></i><i class="slot"></i>
+              <div class="qcard" id="kcard" style="--i:0"><b>Mesa 4</b><span>2 platos · 13:12</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-actions">
+          <button class="btn secondary sm" onclick="advance()">Avanzar</button>
+        </div>
+      </article>
+      <article class="motion-card">
+        <h3>El aviso late una vez</h3>
+        <p>600 ms, una sola pulsación y queda quieto. Nunca en loop.</p>
+        <div class="stage">
+          <span class="pulse-badge" id="pulse">Mesa 4 · 2 listos</span>
+        </div>
+        <div class="stage-actions">
+          <button class="btn secondary sm" onclick="pulse()">Llegó el listo</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="comp">
+    <header>
+      <p class="sect-label">06 · Componentes</p>
+      <h2 class="sect-title" id="comp">Salidos del PRD, no de una librería</h2>
+      <p class="sect-note">Cada componente existe porque el flujo lo pide. Los datos son los del local: Mesa 4, chancho a la cruz, picante mixto, sopa de maní, Fanta.</p>
+    </header>
+
+    <div class="comp-grid">
+
+      <div class="panel">
+        <h4>Mesa · cuatro estados</h4>
+        <div class="mesas">
+          <div class="mesa libre"><div class="top"><span class="n">Mesa 1</span><span class="st">Libre</span></div><div class="hint">8 lugares</div></div>
+          <div class="mesa ocupada"><div class="top"><span class="n">Mesa 4</span><span class="st">Ocupada</span></div><div class="monto">Bs 145</div><div class="hint">42 min · Ana</div></div>
+          <div class="mesa cobrar"><div class="top"><span class="n">Mesa 6</span><span class="st">Por cobrar</span></div><div class="monto">Bs 89</div><div class="hint">1 h 05 min</div></div>
+          <div class="mesa ocupada"><div class="top"><span class="n">Mesa 3</span><span class="stamp warn">2 listos</span></div><div class="monto">Bs 210</div><div class="hint">18 min · Leo</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>Plato · disponibilidad</h4>
+        <div class="dish"><div class="info"><div class="nm">Chancho a la cruz</div><div class="pr">Bs 45</div></div><span class="stamp warn">quedan<span class="n">4</span></span></div>
+        <div class="dish agotado"><div class="info"><div class="nm">Picante mixto</div><div class="pr">Bs 38</div></div><span class="stamp danger rot">agotado</span></div>
+        <div class="dish"><div class="info"><div class="nm">Sopa de maní</div><div class="pr">Bs 25</div></div></div>
+        <div class="dish"><div class="info"><div class="nm">Fanta 2 L</div><div class="pr">Bs 15</div></div></div>
+        <div style="display:flex;align-items:center;gap:var(--sp-4);margin-top:var(--sp-6)">
+          <div class="stepper"><button aria-label="Restar uno">−</button><span class="qty">2</span><button aria-label="Sumar uno">+</button></div>
+          <span class="t-body-sm">56 px mínimo</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>Notas · por plato, no por mesa</h4>
+        <p class="t-body-sm" style="margin:0 0 var(--sp-3)">Picante mixto ×1</p>
+        <div class="opt-row on"><span class="box">✓</span>Sin ají</div>
+        <div class="opt-row on crit"><span class="box">✓</span>Sin maní<span class="stamp danger" style="margin-left:auto">alergia</span></div>
+        <div class="opt-row"><span class="box"></span>Bien cocido</div>
+        <div class="opt-row"><span class="box"></span>Para llevar</div>
+        <p class="t-body-sm" style="margin:var(--sp-4) 0 0">La nota cuelga de su línea en cocina, con riel de severidad. El selector usa casillas: nunca se parece al sello del estado.</p>
+      </div>
+
+      <div class="panel" style="grid-column:span 2">
+        <h4>Comanda en cocina</h4>
+        <div class="kticket">
+          <div class="head"><span class="mesa-n">Mesa 4</span><span class="hora">13:12 · hace 6 min</span></div>
+          <ul>
+            <li>2 × Chancho a la cruz</li>
+            <li class="noted crit">1 × Picante mixto<span class="anot">sin maní <span class="alerg">alergia</span> · sin ají</span></li>
+            <li class="noted">1 × Sopa de maní<span class="anot">bien cocido</span></li>
+          </ul>
+          <div style="display:flex;gap:var(--sp-2);margin-top:var(--sp-4)">
+            <button class="btn sm">Listo</button>
+            <button class="btn secondary sm">Volver</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>Insumo clave</h4>
+        <div class="insumo"><span class="n">Papa</span><span class="q">3 bolsas</span><span></span></div>
+        <div class="insumo bajo"><span class="n">Carne de chancho</span><span class="q">1 arroba</span><span class="stamp warn">bajo</span></div>
+        <div class="insumo"><span class="n">Envases</span><span class="q">40 u</span><span></span></div>
+        <div class="insumo rep"><span class="n">Hielo</span><span class="q">0 bolsas</span><span class="stamp danger rot">reponer</span></div>
+        <button class="btn secondary sm" style="margin-top:var(--sp-4)">+ Compra</button>
+      </div>
+
+      <div class="panel">
+        <h4>Porciones · nivel</h4>
+        <div class="insumo"><span class="n">Chancho a la cruz</span><div class="nivel-wrap"><span class="nivel low"><i style="width:16%"></i></span><span class="nivel-n low">4</span></div><span></span></div>
+        <div class="insumo"><span class="n">Sopa de maní</span><div class="nivel-wrap"><span class="nivel"><i style="width:78%"></i></span><span class="nivel-n">18</span></div><span></span></div>
+        <div class="insumo"><span class="n">Picante mixto</span><div class="nivel-wrap"><span class="nivel"><i style="width:0"></i></span><span class="nivel-n">0</span></div><span></span></div>
+        <p class="t-body-sm" style="margin:var(--sp-3) 0 0">La barra solo va donde hay magnitud real: porciones del día e insumos contra su umbral. Nunca para “por cobrar” ni “libre”.</p>
+      </div>
+
+      <div class="panel">
+        <h4>Cierre · la diferencia manda</h4>
+        <div class="cierre">
+          <div class="cierre-row"><span>Efectivo esperado</span><b>Bs 1.240</b></div>
+          <div class="cierre-row"><span>Efectivo contado</span><b>Bs 1.225</b></div>
+          <div class="cierre-diff"><span>Diferencia</span><b>−15</b></div>
+        </div>
+        <p class="t-body-sm" style="margin:var(--sp-3) 0 0">Fuera de ±Bs 5 pide nota antes de cerrar. El descuadre no se esconde: se escribe.</p>
+      </div>
+
+      <div class="panel">
+        <h4>PIN · 64 px por tecla</h4>
+        <div class="pin-dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <div class="pin">
+          <button>1</button><button>2</button><button>3</button>
+          <button>4</button><button>5</button><button>6</button>
+          <button>7</button><button>8</button><button>9</button>
+          <button class="act act-del" type="button" aria-label="Borrar" title="Borrar"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5h8.5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8L2.5 10z"/><path d="M11 7.5l5 5M16 7.5l-5 5"/></svg></button><button>0</button><button class="act act-ok" type="button" aria-label="Listo" title="Listo"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5l4.5 4.5 8.5-9"/></svg></button>
+        </div>
+      </div>
+
+      <div class="panel" style="grid-column:span 2">
+        <h4>Estados del sistema</h4>
+        <div style="display:flex;flex-direction:column;gap:var(--sp-3)">
+          <div class="banner">Sin conexión · la comanda se guarda igual</div>
+          <div style="display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center">
+            <span class="stamp warn">quedan<span class="n">4</span></span>
+            <span class="stamp danger rot">agotado</span>
+            <span class="stamp info">sin conexión</span>
+            <span class="stamp warn">2 listos</span>
+            <span class="t-body-sm">Libre, OK y Disponible no llevan marca: el silencio es el estado normal.</span>
+          </div>
+          <div style="display:flex;gap:var(--sp-3);flex-wrap:wrap">
+            <button class="btn">Cobrar y liberar mesa</button>
+            <button class="btn secondary">Cerrar sin pago (fiado)</button>
+            <button class="btn destructive">Anular línea</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h4>Jerarquía de la pantalla</h4>
+        <p class="t-body-sm" style="margin:0 0 var(--sp-4)">Una sola acción primaria, siempre abajo, en la zona del pulgar.</p>
+        <div style="border:var(--edge);border-radius:var(--r-md);padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2);background:var(--surface-sunken)">
+          <div style="height:28px;border-radius:8px;background:var(--surface)"></div>
+          <div style="height:28px;border-radius:8px;background:var(--surface)"></div>
+          <div style="height:56px;border-radius:var(--r-pill);background:var(--action);display:flex;align-items:center;justify-content:center;color:var(--ink-inverse);font-size:15px;font-weight:600">Acción primaria</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section aria-labelledby="rules">
+    <header>
+      <p class="sect-label">07 · Reglas duras</p>
+      <h2 class="sect-title" id="rules">Lo que el sistema no negocia</h2>
+    </header>
+    <div class="rules">
+      <div class="rule yes">
+        <h4>Siempre</h4>
+        <ul>
+          <li>El estado se dice con palabra, ícono y color, en ese orden.</li>
+          <li>La acción primaria es tinta; la identidad nunca acciona.</li>
+          <li>Cuerpo de operación de 17 px o más, área tocable de 56 px o más.</li>
+          <li>Montos tabulares y alineados; ningún número se anima salvo el contador de disponibles.</li>
+          <li>El aviso de sin conexión es una banda, nunca un modal.</li>
+        </ul>
+      </div>
+      <div class="rule no">
+        <h4>Nunca</h4>
+        <ul>
+          <li>Parallax, scroll animado, blur de fondo o rebote elástico.</li>
+          <li>Animaciones en loop o que se repitan solas más de una vez por evento.</li>
+          <li>Transiciones de más de 320 ms en operación.</li>
+          <li>Color como único portador de un estado.</li>
+          <li>Texto de operación por debajo de 15 px.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Sistema Salón · v1 · derivado de <code>design/system.md</code></span>
+    <span>Tokens re-tiñables: <code>--clay</code>, <code>--clay-deep</code>, <code>--maize</code></span>
+  </footer>
+
+</div>
+
+<script>
+  function advance(){
+    var c = document.getElementById('kcard');
+    var step = (Number(c.dataset.step) || 0) + 1;
+    if (step > 2) step = 0;
+    c.dataset.step = step;
+    c.style.setProperty('--i', step);
+    c.classList.toggle('ok', step === 2);
+  }
+  function pulse(){
+    var b = document.getElementById('pulse');
+    b.classList.remove('run');
+    void b.offsetWidth;
+    b.classList.add('run');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "gusb763z",
+      "file": "01-toma-de-comanda.html",
+      "selector": "body > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(2)",
+      "excerpt": "ALERGIA",
+      "comment": "esto de alergia, es necesario? como se lo seleccion? puede haber personas que simplemente no quieran y ya no solo porque tienen alergia no? \n\npara mi no debe estar, solo poder seleccionar sin mani y ya",
+      "createdAt": "2026-12-10T00:02:59.121Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:02:59.141Z",
+      "resolvedAt": "2026-12-10T00:03:23.462Z",
+      "resolution": "Quité el sello \"alergia\" y el tinte de la fila: \"Sin maní\" ahora es una opción más, sin que el mesero tenga que clasificar el motivo."
+    },
+    {
+      "id": "6rkeb10k",
+      "file": "01-toma-de-comanda.html",
+      "selector": "#view > div:nth-of-type(3) > button:nth-of-type(1)",
+      "excerpt": "Chancho a la cruz Bs 45 QUEDAN4 1",
+      "comment": "en estos paneles, esta perfecto el boton de + para agregar mas platos en la comanda. Pero no hay un boton para reducir...\ncomo lo tratamos?",
+      "createdAt": "2026-12-10T00:10:20.826Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:10:20.829Z",
+      "resolvedAt": "2026-12-10T00:12:22.843Z",
+      "resolution": "El primer toque suma; a partir del segundo, la misma fila se convierte en − N + para restar sin salir de la lista, con el + topado en el stock disponible."
+    },
+    {
+      "id": "wxu8my7l",
+      "file": "01-toma-de-comanda.html",
+      "selector": "#view",
+      "excerpt": "← Mesa 4 13 unidades · 8 platos Chancho a la cruz Bs 45 − 1 + ✎ Agregar nota Saice Bs 30 · total Bs 90 − 3 + ✎ Agregar nota Chicharrón de chancho Bs 40 · total Bs 80 − 2 + ✎ Agregar nota Milanesa con papas Bs 35 · total Bs 70 − 2 + ✎ Agregar nota Pollo a la plancha Bs 32 − 1 + ✎ Sin ají Guiso de pol",
+      "comment": "mira, si coloco muchos platos me estaria faltando un scroll.... que opinas?",
+      "createdAt": "2026-12-10T00:15:44.961Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:15:44.977Z",
+      "resolvedAt": "2026-12-10T00:16:54.774Z",
+      "resolution": "Las tres zonas largas (lista, carrito y comprobante) ahora scrollean de verdad con min-height:0, sin barra visible, y al abrir una nota la línea se trae a la vista."
+    },
+    {
+      "id": "op62bp5b",
+      "file": "01-toma-de-comanda.html",
+      "selector": "body > div > div > div:nth-of-type(1)",
+      "excerpt": "13:12 ← Mesa 4 23 unidades · 21 platos Guiso de pollo Bs 28 · total Bs 56 − 2 + ✎ Agregar nota Milanesa con papas Bs 35 · total Bs 70 − 2 + ✎ Agregar nota Chancho a la cruz Bs 45 − 1 + ✎ Agregar nota Saice Bs 30 − 1 + ✎ Agregar nota Chicharrón de chancho Bs 40 − 1 + ✎ Sin ají · Sin maní Sopa de maní",
+      "comment": "bien, ahora cuando ya seleccionamos los platos y tomamos notas, cuando colocamos una nota y seleccionamos, el scroll se resetea y se vuelve hasta arriba haciendo que tenga que scrollear de nuevo para selecicon una nota nueva",
+      "createdAt": "2026-12-10T00:19:33.047Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:19:33.062Z",
+      "resolvedAt": "2026-12-10T00:20:25.845Z",
+      "resolution": "El render ahora guarda el scroll de la lista y del carrito antes de reconstruir y lo restaura después: marcar notas o usar + / − ya no devuelve al principio (solo cambiar de categoría resetea)."
+    },
+    {
+      "id": "vrpgiwvj",
+      "file": "01-toma-de-comanda.html",
+      "selector": "#view > div:nth-of-type(2) > div:nth-of-type(7)",
+      "excerpt": "Ranga ranga Bs 34 − 1 + NOTAS PARA LA COCINA Sin ají Sin maní Bien cocido Sin cebolla Sin sal Para llevar",
+      "comment": "bien, cuando desplegemos esta pantalla para agregar las notas, si queda por debajo del scroll, la pantalla debe alinearse para que se puedan ver todas las notas sin que el usuario tenga que scrollear luego de abrir las notas",
+      "createdAt": "2026-12-10T00:24:18.875Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:24:18.890Z",
+      "resolvedAt": "2026-12-10T00:25:09.730Z",
+      "resolution": "Al abrir las notas el carrito se alinea solo para que el bloque completo entre en vista: scroll mínimo, y cero movimiento si ya entraba."
+    },
+    {
+      "id": "1p143q9c",
+      "file": "01-toma-de-comanda.html",
+      "selector": "#view > div:nth-of-type(2) > div:nth-of-type(2)",
+      "excerpt": "Chicharrón de chancho Bs 40 − 1 + ✎ Agregar nota",
+      "comment": "perfecto, bug resuelto, ahora queiro que eso se vea con una animacion fluida como se despliega bien smooth, es posible usar gsap aqui? o como son mockups estamos limitados?",
+      "createdAt": "2026-12-10T00:28:29.984Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:28:30.001Z",
+      "resolvedAt": "2026-12-10T00:29:15.761Z",
+      "resolution": "El bloque de notas se despliega animando altura y scroll juntos en 220 ms con el ease-out del sistema, sin librerías y respetando prefers-reduced-motion."
+    },
+    {
+      "id": "a823k3re",
+      "file": "01-toma-de-comanda.html",
+      "selector": "#view > div:nth-of-type(2) > div:nth-of-type(5)",
+      "excerpt": "Chicharrón de chancho Bs 40 − 1 + NOTAS PARA LA COCINA Sin ají Sin maní Bien cocido Sin cebolla Sin sal Para llevar",
+      "comment": "la animacion esta bien, y al cerrar igual debe hacer la animacion de cierre smooth, como que todo se compacta y se cierra",
+      "createdAt": "2026-12-10T00:32:15.726Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:32:15.745Z",
+      "resolvedAt": "2026-12-10T00:33:22.572Z",
+      "resolution": "El cierre ahora compacta el bloque hasta 0 en 220 ms con el mismo ease-out y recién después re-renderiza, así el contenido de abajo sube acompañando."
+    },
+    {
+      "id": "f0ncbcjd",
+      "file": "01-toma-de-comanda.html",
+      "selector": "#view > div:nth-of-type(2) > div",
+      "excerpt": "Chicharrón de chancho Bs 40 − 1 + ✎ Agregar nota",
+      "comment": "aqui no me gusta la UI, en terminos de UX esta bien, pero UI no parece que fuera un boton desplegable y ademas cuando se despliega no parece que se puede cerrar intuitivamente. Dame ideas para solucionar esto aun no implemtnes",
+      "createdAt": "2026-12-10T00:47:21.248Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T00:47:21.263Z",
+      "resolvedAt": "2026-12-10T00:52:49.044Z",
+      "resolution": "La tarjeta entera es el disparador: desde el plato hasta las notas se oscurece a tinta al abrir, con chevron y contador, y el stepper queda fuera del toque de despliegue."
+    },
+    {
+      "id": "ihcevgyf",
+      "file": "01-toma-de-comanda.html",
+      "selector": "body",
+      "excerpt": "MOCKUP 01 · CELULAR 390 × 844 · INTERACTIVO Toma de comanda Funciona de verdad: tocá el teléfono. El primer toque en un plato lo suma; a partir del segundo, la misma fila se convierte en − 1 + para corregir sin salir de la lista. El contador de la derecha es la métrica del PRD, midiéndose en vivo. 1",
+      "comment": "solo quisiera deja la vista de mobile, eliminemos el demas ruido de toques del pedido guion de demo, reiniciar la demo. Solo dejeos el titulo y el mockup",
+      "createdAt": "2026-12-10T01:01:48.326Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T01:01:48.344Z",
+      "resolvedAt": "2026-12-10T01:03:18.759Z",
+      "resolution": "Tablero reducido a 460 px: quedan solo el título y el teléfono, sin contador, guion ni reinicio."
+    },
+    {
+      "id": "5h1htcel",
+      "file": "02-mapa-de-mesas.html",
+      "selector": "#view > div:nth-of-type(2) > div > div:nth-of-type(1) > div > button:nth-of-type(1)",
+      "excerpt": "MESA 1 LISTO 1 Bs 145 32 min · Ana",
+      "comment": "por ejemplo aqui dice 1 LISTO\n\nperfecto, pero como se cuantos platos son en total? SI 1 esta listo pero talvez son 5 platos? es necesario mostrar esto? \no talvez no? analicemos antes de implementar",
+      "createdAt": "2026-12-10T01:28:55.173Z",
+      "status": "open",
+      "sentAt": "2026-12-10T01:28:55.216Z",
+      "resolvedAt": null
+    },
+    {
+      "id": "cndg8nc8",
+      "file": "02-mapa-de-mesas.html",
+      "selector": "#barwrap > div",
+      "excerpt": "Mesa 3 Bs 210 · 48 min + Agregar pedido",
+      "comment": "este boton es necesario? \n\nno basta con tocar el cuadro de la mesa para abrir?",
+      "createdAt": "2026-12-10T01:32:27.340Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T01:32:27.354Z",
+      "resolvedAt": "2026-12-10T01:33:46.672Z",
+      "resolution": "Tocar la mesa abre directo: se fue el botón del pie, la selección y el atenuado. La pantalla de mesas quedó sin barra."
+    },
+    {
+      "id": "5yryzoto",
+      "file": "06-preparacion.html",
+      "selector": "#chequeo",
+      "excerpt": "Chequeo de cierre",
+      "comment": "y esto? que hace aqui? es correcto que este aqui?",
+      "createdAt": "2026-12-10T14:23:36.051Z",
+      "status": "resolved",
+      "sentAt": "2026-12-10T14:23:36.221Z",
+      "resolvedAt": "2026-12-10T14:24:22.675Z",
+      "resolution": "Saqué el botón \"Chequeo de cierre\": no abría nada (solo un toast) y la casilla \"se cuenta al cierre\" de cada fila ya hace ese trabajo."
+    }
+  ]
+}

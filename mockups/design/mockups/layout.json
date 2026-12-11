@@ -1,0 +1,17 @@
+{
+  "arrangement": "free",
+  "positions": {
+    "system": {
+      "x": 0,
+      "y": 5
+    },
+    "01-toma-de-comanda.html": {
+      "x": 1520,
+      "y": 5
+    },
+    "02-mapa-de-mesas.html": {
+      "x": 2023,
+      "y": 0
+    }
+  }
+}

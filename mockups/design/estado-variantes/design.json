@@ -1,0 +1,14 @@
+{
+  "title": "Estados sin píldoras",
+  "brief": "Reemplazar los badges de color tipo píldora por un lenguaje de estado propio, para platos, mesas e insumos del sistema de operación",
+  "feature": "odd/tasks/prd-restaurante-v2.md",
+  "artboards": [
+    {
+      "file": "01-tres-direcciones.html",
+      "title": "Tres direcciones: silencio, sello y barra",
+      "tradeoff": "Permite comparar las tres sobre el mismo contenido en una sola pasada; todavía no es el sistema aplicado a las pantallas reales",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}

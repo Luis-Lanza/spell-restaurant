@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas de comanda — tres direcciones</title>
+<style>
+  :root{
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    --clay:#3C5F3A; --clay-deep:#2A4529; --maize:#D9A03C;
+    --action:#1A1613; --action-soft:#EDE8DF;
+    --ok:#2E6B45; --ok-soft:#E4EFE6; --warn:#8A5A0B; --warn-soft:#FBEED2;
+    --danger:#A3261F; --danger-soft:#F9E3E0; --info:#2C5C7E; --info-soft:#E3EDF3;
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --edge:1px solid var(--line);
+    --lift:0 1px 0 rgba(26,22,19,.04), 0 8px 24px -16px rgba(26,22,19,.20);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;min-width:1440px}
+  .wrap{max-width:1312px;margin:0 auto;padding:64px 64px 96px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--clay);margin:0 0 12px}
+  h1{margin:0;font-size:56px;line-height:.95;letter-spacing:-.02em;font-weight:700}
+  .lede{color:var(--ink-soft);margin:16px 0 0;max-width:66ch;font-size:18px}
+
+  .diag{margin-top:40px;display:grid;grid-template-columns:1fr 400px;gap:32px;align-items:start;border:var(--edge);border-radius:var(--r-lg);padding:32px;background:var(--surface)}
+  .diag h3{margin:0 0 8px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .diag p{margin:0 0 12px;color:var(--ink-soft)}
+  .diag p:last-child{margin-bottom:0}
+  .diag b{color:var(--ink)}
+  .diag .now{background:var(--surface-sunken);border-radius:var(--r-md);padding:24px}
+  .diag .now h4{margin:0 0 12px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+  .oldchip{display:inline-block;font-size:15px;font-weight:600;background:var(--warn-soft);color:var(--warn);border-radius:var(--r-pill);padding:3px 12px}
+  .diag .now small{display:block;margin-top:12px;font-size:13px;color:var(--ink-faint);line-height:1.5}
+
+  section{padding:48px 0 0;margin-top:48px;border-top:var(--edge)}
+  .dir-head{display:grid;grid-template-columns:1fr 440px;gap:32px;align-items:end;margin-bottom:24px}
+  .dir-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--clay)}
+  .dir-tag i{width:24px;height:24px;border-radius:50%;background:var(--clay);color:var(--ink-inverse);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:13px}
+  h2{margin:8px 0 0;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+  .principle{margin:8px 0 0;color:var(--ink-soft)}
+  .tradeoff{border-left:3px solid var(--line-strong);padding-left:16px;font-size:15px;color:var(--ink-soft)}
+  .tradeoff b{color:var(--ink);display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}
+
+  .panels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .panel{border:var(--edge);border-radius:var(--r-lg);background:var(--surface);padding:24px}
+  .panel > h4{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+
+  /* ---------- ticket compartido ---------- */
+  .tk{border:var(--edge);border-radius:var(--r-md);padding:20px;background:var(--surface);box-shadow:var(--lift)}
+  .tk .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .tk .mn{font-size:22px;font-weight:600}
+  .tk .hr{font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .tk ul{list-style:none;margin:0;padding:0}
+  .tk li{padding:10px 0;border-bottom:var(--edge);font-size:17px;line-height:1.35}
+  .tk li:last-child{border-bottom:0}
+  .tk .dish{font-weight:600}
+  .tk .acts{display:flex;gap:8px;margin-top:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:var(--r-pill);font-family:inherit;font-size:15px;font-weight:600;border:1px solid transparent;background:var(--action);color:var(--ink-inverse)}
+  .btn.sec{background:var(--action-soft);color:var(--ink);border-color:var(--line-strong)}
+
+  /* ---------- selector en celular ---------- */
+  .sheet{border:var(--edge);border-radius:var(--r-md);overflow:hidden;background:var(--surface-sunken)}
+  .sheet .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--surface);border-bottom:var(--edge)}
+  .sheet .bar b{font-size:15px}
+  .sheet .bar span{font-size:13px;color:var(--ink-soft)}
+  .sheet .body{padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+  .opt{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:var(--edge);font-size:17px}
+  .opt:last-child{border-bottom:0}
+  .opt .box{width:22px;height:22px;border-radius:4px;border:2px solid var(--line-strong);flex:none;display:flex;align-items:center;justify-content:center;color:var(--ink-inverse);font-size:13px;font-weight:700}
+  .opt.on .box{background:var(--ink);border-color:var(--ink)}
+  .opt.on{font-weight:600}
+  .opt .crit{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--danger);border:1.5px solid currentColor;border-radius:2px;padding:2px 6px}
+
+  /* ============ DIRECCIÓN 1 · ANOTACIÓN ============ */
+  .D1 li .anot{margin-top:4px;padding-left:18px;position:relative;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .D1 li .anot::before{content:"↳";position:absolute;left:0;top:-1px;color:var(--ink-faint);font-weight:400}
+  .D1 .alerg{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--danger);border:1.5px solid currentColor;border-radius:2px;padding:1px 5px}
+
+  /* ============ DIRECCIÓN 2 · REESCRIBE ============ */
+  .D2 li .dish{font-weight:600}
+  .D2 li .mod{font-weight:700;text-transform:uppercase;letter-spacing:.03em;margin-left:8px}
+  .D2 li .mod.crit{color:var(--danger)}
+  .D2 li .bang{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:2px;background:var(--danger);color:var(--ink-inverse);font-size:12px;font-weight:700;margin-right:6px;vertical-align:-2px}
+  .D2 .preview{margin-top:14px;padding:12px;border-radius:var(--r-sm);background:var(--ink);color:var(--ink-inverse);font-size:15px;line-height:1.35}
+  .D2 .preview span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,253,248,.6);display:block;margin-bottom:4px}
+  .D2 .preview .mod{font-weight:700;text-transform:uppercase}
+  .D2 .preview .crit{color:#F3A79F}
+
+  /* ============ DIRECCIÓN 3 · BANDA ============ */
+  .D3 ul{margin:0 -20px;padding:0}
+  .D3 li{padding:10px 20px;border-bottom:var(--edge)}
+  .D3 li.banda-p{background:var(--warn-soft)}
+  .D3 li.banda-c{background:var(--danger-soft);border-left:4px solid var(--danger);padding-left:16px}
+  .D3 .tag{display:block;margin-top:2px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--warn)}
+  .D3 .banda-c .tag{color:var(--danger);font-size:15px;letter-spacing:.08em}
+  .D3 .alerg{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--danger);border:1.5px solid currentColor;border-radius:2px;padding:1px 5px;margin-left:6px}
+
+  .verdict{margin-top:48px;border:var(--edge);border-radius:var(--r-lg);padding:32px;background:var(--surface);border-left:4px solid var(--clay)}
+  .verdict h2{margin-top:0}
+  .verdict p{margin:12px 0 0;max-width:92ch;color:var(--ink-soft)}
+  .verdict p b{color:var(--ink)}
+  footer{border-top:var(--edge);padding-top:24px;margin-top:48px;color:var(--ink-soft);font-size:15px;display:flex;justify-content:space-between;gap:24px}
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Notas de comanda · exploración · 3 direcciones</p>
+  <h1>La nota no es un estado</h1>
+  <p class="lede">Misma comanda, mismos platos, mismas notas. Cambia una sola cosa: cómo viaja la instrucción desde el celular del mesero hasta el ojo del cocinero.</p>
+
+  <div class="diag">
+    <div>
+      <h3>Por qué la nota se ve genérica</h3>
+      <p>Porque le pusimos la ropa del estado. El sello y la píldora dicen <b>"cómo está un recurso"</b>: quedan cuatro, está agotado. La nota dice <b>"cómo se hace este plato"</b>. Son dos cosas distintas con la misma forma, y el cocinero paga la confusión: tiene que leer para darse cuenta de que no es una etiqueta de stock.</p>
+      <p>Hay una segunda mezcla, peor: <b>"sin maní" y "bien cocido" no pesan igual</b>. Uno es una alergia, el otro es un gusto. Tratarlos igual es lo mismo que pintar de verde "disponible".</p>
+      <p>La regla que ordena las tres: <b>la nota vive pegada a su línea, y solo la alergia tiene derecho a hacer ruido</b>.</p>
+    </div>
+    <div class="now">
+      <h4>Lo que hay hoy</h4>
+      <span class="oldchip">Sin ají · poco maní</span>
+      <small>Una píldora con fondo, igual que el sello de "quedan 4". El papel de la comanda no tiene píldoras: tiene renglones.</small>
+    </div>
+  </div>
+
+  <!-- ================= 1 ================= -->
+  <section class="D1">
+    <div class="dir-head">
+      <div>
+        <span class="dir-tag"><i>1</i> Anotación al pie</span>
+        <h2>La nota cuelga del renglón</h2>
+        <p class="principle">Sin caja. La nota se cuelga debajo del plato con una flecha que la ata a su línea y se queda en tinta normal, con la alergia marcada aparte. Se lee como se lee un papel corregido a mano.</p>
+      </div>
+      <div class="tradeoff"><b>El intercambio</b>Lo más silencioso de los tres y el que menos ensucia una comanda con muchas notas. Es también el más fácil de saltear: compite en peso visual con el plato en vez de ganarle.</div>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h4>Cocina</h4>
+        <div class="tk">
+          <div class="head"><span class="mn">Mesa 4</span><span class="hr">13:12 · hace 6 min</span></div>
+          <ul>
+            <li><span class="dish">2 × Chancho a la cruz</span></li>
+            <li><span class="dish">1 × Picante mixto</span><div class="anot">sin ají · poco maní <span class="alerg">alergia</span></div></li>
+            <li><span class="dish">1 × Sopa de maní</span><div class="anot">bien cocido</div></li>
+          </ul>
+          <div class="acts"><button class="btn">Listo</button><button class="btn sec">Volver</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Celular · elegir nota</h4>
+        <div class="sheet">
+          <div class="bar"><b>Picante mixto</b><span>×1 · Bs 38</span></div>
+          <div class="body">
+            <div class="opt on"><span class="box">✓</span>Sin ají</div>
+            <div class="opt on"><span class="box">✓</span>Poco maní<span class="crit">alergia</span></div>
+            <div class="opt"><span class="box"></span>Bien cocido</div>
+            <div class="opt"><span class="box"></span>Sin cebolla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2 ================= -->
+  <section class="D2">
+    <div class="dir-head">
+      <div>
+        <span class="dir-tag"><i>2</i> La nota reescribe el plato</span>
+        <h2>Una sola frase, como en la comanda de papel</h2>
+        <p class="principle">No hay objeto aparte: la modificación se pega al nombre del plato, en el mismo renglón, en mayúsculas y más pesada. El cocinero lee una frase, no un plato más una etiqueta. La alergia lleva un signo delante y cambia de color.</p>
+      </div>
+      <div class="tradeoff"><b>El intercambio</b>La lectura más rápida y la única que no se saltea, porque no hay nada "aparte" que saltear. Pide que la nota sea corta: una modificación larga rompe el renglón y hay que envolverla con criterio.</div>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h4>Cocina</h4>
+        <div class="tk">
+          <div class="head"><span class="mn">Mesa 4</span><span class="hr">13:12 · hace 6 min</span></div>
+          <ul>
+            <li><span class="dish">2 × Chancho a la cruz</span></li>
+            <li><span class="dish">1 × Picante mixto</span><span class="mod crit"><span class="bang">!</span>sin maní</span><span class="mod">sin ají</span></li>
+            <li><span class="dish">1 × Sopa de maní</span><span class="mod">bien cocido</span></li>
+          </ul>
+          <div class="acts"><button class="btn">Listo</button><button class="btn sec">Volver</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Celular · elegir nota</h4>
+        <div class="sheet">
+          <div class="bar"><b>Picante mixto</b><span>×1 · Bs 38</span></div>
+          <div class="body">
+            <div class="opt on"><span class="box">✓</span>Sin ají</div>
+            <div class="opt on"><span class="box">✓</span>Sin maní<span class="crit">alergia</span></div>
+            <div class="opt"><span class="box"></span>Bien cocido</div>
+            <div class="opt"><span class="box"></span>Sin cebolla</div>
+          </div>
+        </div>
+        <div class="preview"><span>Cocina va a leer</span>1 × Picante mixto <span class="mod crit">SIN MANÍ</span> <span class="mod">SIN AJÍ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3 ================= -->
+  <section class="D3">
+    <div class="dir-head">
+      <div>
+        <span class="dir-tag"><i>3</i> Banda a sangre</span>
+        <h2>El renglón entero se resalta</h2>
+        <p class="principle">La nota no es un objeto dentro de la línea: la línea entera cambia de fondo, como un marcador sobre el papel. La preferencia usa el fondo suave; la alergia usa el fondo de peligro, borde izquierdo y texto más grande.</p>
+      </div>
+      <div class="tradeoff"><b>El intercambio</b>Imposible de saltear, y el único que sobrevive a un cocinero que mira de reojo. También es el que más pesa: tres líneas con nota en la misma comanda y el ticket entero se vuelve semáforo.</div>
+    </div>
+    <div class="panels">
+      <div class="panel">
+        <h4>Cocina</h4>
+        <div class="tk">
+          <div class="head"><span class="mn">Mesa 4</span><span class="hr">13:12 · hace 6 min</span></div>
+          <ul>
+            <li><span class="dish">2 × Chancho a la cruz</span></li>
+            <li class="banda-c"><span class="dish">1 × Picante mixto</span><span class="tag">sin maní <span class="alerg">alergia</span></span><span class="tag" style="color:var(--ink-soft);text-transform:none;letter-spacing:0;font-weight:600;font-size:15px">sin ají</span></li>
+            <li class="banda-p"><span class="dish">1 × Sopa de maní</span><span class="tag">bien cocido</span></li>
+          </ul>
+          <div class="acts"><button class="btn">Listo</button><button class="btn sec">Volver</button></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h4>Celular · elegir nota</h4>
+        <div class="sheet">
+          <div class="bar"><b>Picante mixto</b><span>×1 · Bs 38</span></div>
+          <div class="body">
+            <div class="opt on"><span class="box">✓</span>Sin ají</div>
+            <div class="opt on" style="background:var(--danger-soft);margin:0 -16px;padding:0 16px"><span class="box" style="background:var(--danger);border-color:var(--danger)">✓</span>Sin maní<span class="crit">alergia</span></div>
+            <div class="opt"><span class="box"></span>Bien cocido</div>
+            <div class="opt"><span class="box"></span>Sin cebolla</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="verdict">
+    <h2>Mi recomendación: 2 de base, 3 solo para la alergia</h2>
+    <p><b>La nota va escrita dentro del renglón del plato</b> (dirección 2), porque es la única que no crea un objeto que se pueda saltear: el cocinero lee "PICANTE MIXTO SIN MANÍ SIN AJÍ" en una sola pasada y no hay etiqueta que ignorar. Es además lo que ya hace la comanda de papel, así que no hay nada que aprender.</p>
+    <p><b>La banda (3) se reserva para la alergia</b>, y solo para la alergia. Es el único caso donde el ruido está justificado porque el costo del error es una persona enferma. Si la banda se usa para "bien cocido", deja de significar algo.</p>
+    <p>Y una regla que hay que escribir junto a esto: <b>la nota nunca usa el sello ni la píldora</b>. El sello queda para el estado, que es otra cosa. Si un plato tiene "quedan 4" y "sin maní" al mismo tiempo, tienen que verse distintos a un metro de distancia.</p>
+    <p>Lo que no haría: abreviaturas tipo <b>S/A</b> o <b>B/C</b>. Ahorran veinte píxeles y obligan a aprender un idioma que solo existe en este sistema.</p>
+  </div>
+
+  <footer>
+    <span>Tres direcciones sobre el mismo componente · sistema base en <code>design/system.md</code></span>
+    <span>Misma paleta · Verde valle <code>#3C5F3A</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

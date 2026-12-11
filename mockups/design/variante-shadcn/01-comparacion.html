@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variante shadcn — misma paleta, otra gramática</title>
+<style>
+  :root{
+    --paper:#F6F3ED; --surface:#FFFFFF; --surface-sunken:#EFEBE3;
+    --line:#E2DCD1; --line-strong:#CFC7B8;
+    --ink:#1A1613; --ink-soft:#5E564C; --ink-faint:#8A8073; --ink-inverse:#FFFDF8;
+    --clay:#3C5F3A; --clay-deep:#2A4529; --maize:#D9A03C;
+    --action:#1A1613; --action-soft:#EDE8DF;
+    --ok:#2E6B45; --ok-soft:#E4EFE6; --warn:#8A5A0B; --warn-soft:#FBEED2;
+    --danger:#A3261F; --danger-soft:#F9E3E0; --info:#2C5C7E; --info-soft:#E3EDF3;
+    --r-sm:12px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+    --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --edge:1px solid var(--line);
+    --lift:0 1px 0 rgba(26,22,19,.04), 0 8px 24px -16px rgba(26,22,19,.20);
+    --d-fast:120ms; --d-base:200ms;
+    --ease-out:cubic-bezier(.38,.49,0,1);
+    --ease-snap:cubic-bezier(.26,1,0,1);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.45;min-width:1440px}
+  .wrap{max-width:1312px;margin:0 auto;padding:64px 64px 96px}
+  .eyebrow{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--clay);margin:0 0 12px}
+  h1{margin:0;font-size:56px;line-height:.95;letter-spacing:-.02em;font-weight:700}
+  .lede{color:var(--ink-soft);margin:16px 0 0;max-width:64ch;font-size:18px}
+  section{padding:48px 0;border-top:var(--edge);margin-top:48px}
+  .sect-label{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint)}
+  h2{margin:4px 0 0;font-size:28px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+  .sect-note{margin:8px 0 32px;color:var(--ink-soft);max-width:74ch}
+  h4{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 12px}
+
+  /* ---------- tabla de tokens ---------- */
+  .tokens{border:var(--edge);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+  .tokens table{width:100%;border-collapse:collapse;font-size:15px}
+  .tokens th{text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;padding:12px 24px;border-bottom:var(--edge);background:var(--surface-sunken)}
+  .tokens td{padding:10px 24px;border-bottom:var(--edge);vertical-align:middle}
+  .tokens tr:last-child td{border-bottom:0}
+  .tokens code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px}
+  .dot{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.12);vertical-align:-2px;margin-right:8px}
+
+  /* ---------- comparación ---------- */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:0;border:var(--edge);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+  .col-head{padding:16px 24px;border-bottom:var(--edge);font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .col-head.ours{color:var(--clay);background:rgba(60,95,58,.06)}
+  .col-head.theirs{color:var(--ink-soft);background:var(--surface-sunken)}
+  .cell{padding:24px;border-bottom:var(--edge);display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .cell:nth-last-child(-n+2){border-bottom:0}
+  .cell.right{border-left:var(--edge)}
+  .pair-label{grid-column:1 / -1;padding:10px 24px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);background:var(--surface-sunken);border-bottom:var(--edge);border-top:var(--edge)}
+  .pair-label:first-of-type{border-top:0}
+
+  /* ---------- nuestros componentes ---------- */
+  .btn-ours{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:var(--r-pill);background:var(--action);color:var(--ink-inverse);font-family:inherit;font-size:17px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background var(--d-fast) var(--ease-out)}
+  .btn-ours:hover{background:#2B241E}
+  .btn-ours.dest{background:var(--danger-soft);color:var(--danger);border-color:rgba(163,38,31,.25)}
+  .mesa-ours{border:2px solid var(--ink);border-radius:var(--r-md);padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+  .mesa-ours .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .mesa-ours .n{font-size:15px;font-weight:600}
+  .mesa-ours .st{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+  .mesa-ours .monto{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+  .mesa-ours .hint{font-size:13px;color:var(--ink-soft)}
+  .dish-ours{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:var(--edge)}
+  .dish-ours:last-child{border-bottom:0}
+  .dish-ours .nm{font-size:17px;font-weight:600}
+  .dish-ours .pr{font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .dish-ours .info{flex:1}
+  .badge-ours{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;border-radius:var(--r-pill);padding:4px 10px}
+  .badge-ours.warn{background:var(--warn-soft);color:var(--warn)}
+  .badge-ours.danger{background:var(--danger-soft);color:var(--danger)}
+  .ticket-ours{border:var(--edge);border-radius:var(--r-md);padding:16px;background:var(--surface);box-shadow:var(--lift)}
+  .ticket-ours .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .ticket-ours .mesa-n{font-size:22px;font-weight:600}
+  .ticket-ours .hora{font-size:15px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .ticket-ours ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .ticket-ours .nota{display:block;margin-top:2px;font-size:15px;font-weight:600;color:var(--warn);background:var(--warn-soft);border-radius:var(--r-sm);padding:2px 8px;width:fit-content}
+  .cierre-ours{display:flex;flex-direction:column;gap:10px}
+  .cierre-ours .row{display:flex;justify-content:space-between;font-size:17px}
+  .cierre-ours .row span{color:var(--ink-soft)}
+  .cierre-ours .row b{font-variant-numeric:tabular-nums}
+  .cierre-ours .diff{border-top:var(--edge);padding-top:10px;display:flex;justify-content:space-between;align-items:baseline}
+  .cierre-ours .diff span{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warn)}
+  .cierre-ours .diff b{font-size:44px;font-weight:700;color:var(--warn);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+  /* ---------- componentes estilo shadcn (defaults tal cual) ---------- */
+  .btn-shadcn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 16px;border-radius:6px;background:var(--action);color:var(--ink-inverse);font-family:inherit;font-size:14px;font-weight:500;border:1px solid transparent;box-shadow:0 1px 2px rgba(0,0,0,.05);cursor:pointer}
+  .btn-shadcn.dest{background:var(--danger-soft);color:var(--danger);border:1px solid var(--line);box-shadow:none}
+  .card-shadcn{border-radius:10px;border:var(--edge);background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px}
+  .card-shadcn .ttl{font-size:14px;font-weight:600;margin:0}
+  .card-shadcn .desc{font-size:14px;color:var(--ink-soft);margin:4px 0 0;line-height:1.4}
+  .card-shadcn .val{font-size:24px;font-weight:700;margin:8px 0 0;font-variant-numeric:tabular-nums}
+  .card-shadcn .meta{font-size:13px;color:var(--ink-soft);margin:2px 0 0}
+  .row-shadcn{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:var(--edge);font-size:14px}
+  .row-shadcn:last-child{border-bottom:0}
+  .badge-shadcn{font-size:12px;font-weight:600;border-radius:6px;border:1px solid var(--line);padding:2px 8px;background:var(--surface-sunken);color:var(--ink-soft)}
+  .badge-shadcn.warn{background:var(--warn-soft);color:var(--warn);border-color:rgba(138,90,11,.2)}
+  .badge-shadcn.danger{background:var(--danger-soft);color:var(--danger);border-color:rgba(163,38,31,.2)}
+  .ticket-shadcn{border-radius:10px;border:var(--edge);background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.04);padding:16px}
+  .ticket-shadcn .h{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+  .ticket-shadcn ul{list-style:none;margin:0;padding:0;font-size:14px;color:var(--ink-soft);line-height:1.7}
+  .ticket-shadcn .nota{font-size:12px;color:var(--ink-soft);font-style:italic}
+  .cierre-shadcn{display:flex;flex-direction:column;gap:6px;font-size:14px}
+  .cierre-shadcn .row{display:flex;justify-content:space-between;color:var(--ink-soft)}
+  .cierre-shadcn .row b{color:var(--ink);font-variant-numeric:tabular-nums}
+  .cierre-shadcn .diff{display:flex;justify-content:space-between;align-items:baseline;border-top:var(--edge);padding-top:6px;margin-top:4px}
+  .cierre-shadcn .diff b{font-size:20px;font-weight:700;color:var(--warn);font-variant-numeric:tabular-nums}
+
+  /* ---------- sizes table ---------- */
+  .sizes{border:var(--edge);border-radius:var(--r-lg);overflow:hidden;background:var(--surface)}
+  .sizes table{width:100%;border-collapse:collapse;font-size:15px}
+  .sizes th{text-align:left;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-faint);font-weight:600;padding:12px 24px;border-bottom:var(--edge);background:var(--surface-sunken)}
+  .sizes td{padding:12px 24px;border-bottom:var(--edge)}
+  .sizes tr:last-child td{border-bottom:0}
+  .yes{color:var(--ok);font-weight:600}
+  .no{color:var(--danger);font-weight:600}
+
+  .gaps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .gap-card{border:var(--edge);border-radius:var(--r-lg);padding:24px;background:var(--surface)}
+  .gap-card h3{margin:0 0 12px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .gap-card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:17px}
+  footer{border-top:var(--edge);padding-top:24px;margin-top:48px;color:var(--ink-soft);font-size:15px;display:flex;justify-content:space-between;gap:24px}
+  @media (prefers-reduced-motion:reduce){*{transition-duration:.001ms !important;animation-duration:.001ms !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Variante · v1 · comparación</p>
+  <h1>shadcn con nuestra paleta</h1>
+  <p class="lede">Los mismos datos y los mismos tokens, dibujados con la gramática de shadcn. A la izquierda el sistema que definimos; a la derecha el default de shadcn con nuestros colores aplicados. La diferencia que importa no es el gusto: es el tamaño y la semántica de estado.</p>
+
+  <section>
+    <p class="sect-label">01 · Traducción</p>
+    <h2>La paleta entra completa en las variables de shadcn</h2>
+    <p class="sect-note">shadcn usa variables HSL semánticas. Nuestros tokens caen uno a uno, sin inventar. La única decisión de criterio es <code>--primary</code>: va tinta, no verde, porque la identidad no acciona.</p>
+    <div class="tokens">
+      <table>
+        <thead><tr><th>Variable shadcn</th><th>Valor</th><th>De dónde viene</th></tr></thead>
+        <tbody>
+          <tr><td><code>--background</code></td><td><span class="dot" style="background:#F6F3ED"></span><code>#F6F3ED</code></td><td><code>--paper</code></td></tr>
+          <tr><td><code>--foreground</code></td><td><span class="dot" style="background:#1A1613"></span><code>#1A1613</code></td><td><code>--ink</code></td></tr>
+          <tr><td><code>--card</code></td><td><span class="dot" style="background:#FFFFFF"></span><code>#FFFFFF</code></td><td><code>--surface</code></td></tr>
+          <tr><td><code>--muted</code></td><td><span class="dot" style="background:#EFEBE3"></span><code>#EFEBE3</code></td><td><code>--surface-sunken</code></td></tr>
+          <tr><td><code>--muted-foreground</code></td><td><span class="dot" style="background:#5E564C"></span><code>#5E564C</code></td><td><code>--ink-soft</code></td></tr>
+          <tr><td><code>--primary</code></td><td><span class="dot" style="background:#1A1613"></span><code>#1A1613</code></td><td><code>--action</code> (no <code>--clay</code>)</td></tr>
+          <tr><td><code>--primary-foreground</code></td><td><span class="dot" style="background:#FFFDF8"></span><code>#FFFDF8</code></td><td><code>--ink-inverse</code></td></tr>
+          <tr><td><code>--secondary</code></td><td><span class="dot" style="background:#EDE8DF"></span><code>#EDE8DF</code></td><td><code>--action-soft</code></td></tr>
+          <tr><td><code>--accent</code></td><td><span class="dot" style="background:#EDE8DF"></span><code>#EDE8DF</code></td><td><code>--action-soft</code></td></tr>
+          <tr><td><code>--destructive</code></td><td><span class="dot" style="background:#A3261F"></span><code>#A3261F</code></td><td><code>--danger</code></td></tr>
+          <tr><td><code>--border</code></td><td><span class="dot" style="background:#E2DCD1"></span><code>#E2DCD1</code></td><td><code>--line</code></td></tr>
+          <tr><td><code>--ring</code></td><td><span class="dot" style="background:#3C5F3A"></span><code>#3C5F3A</code></td><td><code>--clay</code>, solo para foco</td></tr>
+          <tr><td><code>--radius</code></td><td><code>1.5rem</code></td><td><code>--r-lg</code> (24 px)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="sect-label">02 · Comparación</p>
+    <h2>Mismo dato, dos gramáticas</h2>
+    <p class="sect-note">shadcn es una gramática de dashboard: compacta, callada, densa. Nuestro producto es una gramática de mostrador: grande, ruidosa donde tiene que avisar, a un brazo de distancia.</p>
+    <div class="compare">
+      <div class="col-head ours">Sistema Salón</div>
+      <div class="col-head theirs">shadcn · nuestros colores</div>
+
+      <div class="pair-label">Acción primaria</div>
+      <div class="cell"><button class="btn-ours">Cobrar y liberar mesa</button><p style="margin:0;font-size:15px;color:var(--ink-soft)">56 px de alto · 17 px · píldora</p></div>
+      <div class="cell right"><button class="btn-shadcn">Cobrar y liberar mesa</button><p style="margin:0;font-size:13px;color:var(--ink-soft)">36 px de alto · 14 px · radio 6</p></div>
+
+      <div class="pair-label">Acción destructiva</div>
+      <div class="cell"><button class="btn-ours dest">Anular línea</button></div>
+      <div class="cell right"><button class="btn-shadcn dest">Anular línea</button></div>
+
+      <div class="pair-label">Tarjeta de mesa ocupada</div>
+      <div class="cell">
+        <div class="mesa-ours"><div class="top"><span class="n">Mesa 4</span><span class="st">Ocupada</span></div><div class="monto">Bs 145</div><div class="hint">42 min · Ana</div></div>
+      </div>
+      <div class="cell right">
+        <div class="card-shadcn"><p class="ttl">Mesa 4</p><p class="val">Bs 145</p><p class="meta">Ocupada · 42 min · Ana</p></div>
+      </div>
+
+      <div class="pair-label">Plato con pocas porciones</div>
+      <div class="cell">
+        <div class="dish-ours"><div class="info"><div class="nm">Chancho a la cruz</div><div class="pr">Bs 45</div></div><span class="badge-ours warn">Quedan 4</span></div>
+        <div class="dish-ours"><div class="info"><div class="nm">Picante mixto</div><div class="pr">Bs 38</div></div><span class="badge-ours danger">Agotado</span></div>
+      </div>
+      <div class="cell right">
+        <div class="row-shadcn"><span>Chancho a la cruz · Bs 45</span><span class="badge-shadcn warn">Quedan 4</span></div>
+        <div class="row-shadcn"><span>Picante mixto · Bs 38</span><span class="badge-shadcn danger">Agotado</span></div>
+      </div>
+
+      <div class="pair-label">Comanda en cocina</div>
+      <div class="cell">
+        <div class="ticket-ours">
+          <div class="head"><span class="mesa-n">Mesa 4</span><span class="hora">13:12 · hace 6 min</span></div>
+          <ul><li>2 × Chancho a la cruz</li><li>1 × Picante mixto<span class="nota">Sin ají · poco maní</span></li></ul>
+        </div>
+      </div>
+      <div class="cell right">
+        <div class="ticket-shadcn">
+          <div class="h"><span>Mesa 4</span><span style="font-weight:400;color:var(--ink-soft)">13:12 · hace 6 min</span></div>
+          <ul><li>2 × Chancho a la cruz</li><li>1 × Picante mixto <span class="nota">sin ají · poco maní</span></li></ul>
+        </div>
+      </div>
+
+      <div class="pair-label">Cierre de caja</div>
+      <div class="cell">
+        <div class="cierre-ours">
+          <div class="row"><span>Efectivo esperado</span><b>Bs 1.240</b></div>
+          <div class="row"><span>Efectivo contado</span><b>Bs 1.225</b></div>
+          <div class="diff"><span>Diferencia</span><b>−15</b></div>
+        </div>
+      </div>
+      <div class="cell right">
+        <div class="cierre-shadcn">
+          <div class="row"><span>Efectivo esperado</span><b>Bs 1.240</b></div>
+          <div class="row"><span>Efectivo contado</span><b>Bs 1.225</b></div>
+          <div class="diff"><span>Diferencia</span><b>−15</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="sect-label">03 · Lo que hay que sobrescribir</p>
+    <h2>shadcn viene más chico de lo que este producto necesita</h2>
+    <p class="sect-note">Estos no son ajustes de gusto. Cada uno de estos defaults rompe una regla del sistema o una condición del local.</p>
+    <div class="sizes">
+      <table>
+        <thead><tr><th>Componente</th><th>shadcn por defecto</th><th>Necesario</th><th>Motivo</th></tr></thead>
+        <tbody>
+          <tr><td>Button</td><td><code>h-9</code> · 36 px</td><td class="yes">h-14 · 56 px</td><td>Toque mínimo con una mano</td></tr>
+          <tr><td>Button · texto</td><td><code>text-sm</code> · 14 px</td><td class="yes">17 px</td><td>Cuerpo de operación</td></tr>
+          <tr><td>Input</td><td><code>h-9</code> · 36 px</td><td class="yes">h-14 · 56 px</td><td>Mismo motivo, y el teclado numérico tapa la mitad</td></tr>
+          <tr><td>Badge</td><td><code>text-xs</code> · 12 px, sin ícono</td><td class="yes">13 px + ícono</td><td>Estado legible al sol y sin depender del color</td></tr>
+          <tr><td>Botón · forma</td><td><code>rounded-md</code> · 6 px</td><td class="yes">rounded-full</td><td>Píldora: el pulgar reconoce la acción sin apuntar</td></tr>
+          <tr><td>Card · padding</td><td>16 px</td><td class="yes">24 px</td><td>Separación entre mesas en la grilla</td></tr>
+          <tr><td>Tabla de cocina</td><td><code>text-sm</code>, filas de 40 px</td><td class="yes">17 px, filas de 64 px</td><td>Se lee a 2 metros, con las manos ocupadas</td></tr>
+          <tr><td>Roles de estado</td><td>Solo <code>destructive</code></td><td class="no">Faltan ok · warn · info</td><td>shadcn no tiene semántica de estado: hay que crear 3 variantes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="sect-label">04 · Veredicto</p>
+    <h2>Sirve, pero no por lo que ahorra: por lo que ordena</h2>
+    <div class="gaps">
+      <div class="gap-card">
+        <h3 style="color:var(--ok)">Lo que gana el proyecto</h3>
+        <ul>
+          <li>Accesibilidad y foco resueltos por Radix: diálogos, selects, checkboxes, teclado.</li>
+          <li>Un solo lugar donde vive el tema: las variables CSS. Nuestra paleta entra sin fricción.</li>
+          <li>El equipo que venga después reconoce los componentes sin leer nada.</li>
+          <li>Ritmo de implementación alto en todo lo que no es crítico (formularios de alta, ajustes, filtros).</li>
+        </ul>
+      </div>
+      <div class="gap-card">
+        <h3 style="color:var(--warn)">Lo que cuesta</h3>
+        <ul>
+          <li>Hay que sobrescribir tamaños en casi todo: es un tema, no un componente suelto.</li>
+          <li>Los 3 roles de estado no existen; se agregan como variantes propias y quedan fuera de shadcn.</li>
+          <li>Los componentes de operación (mesa, comanda, cierre) no se parecen a nada de shadcn: se escriben a mano igual.</li>
+          <li>shadcn es React: la app deja de ser un HTML presentable y pasa a necesitar build.</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin:24px 0 0;padding:24px;border:var(--edge);border-left:4px solid var(--clay);border-radius:var(--r-md);background:var(--surface);max-width:100ch">
+      <strong>Recomendación:</strong> sí a shadcn para el cascarón — login, altas, ajustes, filtros, y todo lo que Radix ya resolvió. No a shadcn para las cuatro pantallas de operación, que se escriben con los componentes del sistema porque no se parecen a ningún componente de librería. El tema entra como variables, y los tamaños se sobrescriben una vez en la configuración, no por uso.
+    </p>
+  </section>
+
+  <footer>
+    <span>Variante shadcn · sistema base en <code>design/system.md</code></span>
+    <span>Misma paleta · Verde valle <code>#3C5F3A</code></span>
+  </footer>
+
+</div>
+</body>
+</html>

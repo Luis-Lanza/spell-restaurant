@@ -10,11 +10,12 @@ import { Cierre } from "./screens/Cierre";
 import { Preparacion } from "./screens/Preparacion";
 import { SalirDemo } from "./components/SalirDemo";
 import { RequiereCaja } from "./components/RequiereCaja";
+import { basenameDeBase } from "./router-base";
 
 export function App() {
   return (
     <DiaProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={basenameDeBase(import.meta.env.BASE_URL)}>
         <Routes>
           <Route
             path="/"
